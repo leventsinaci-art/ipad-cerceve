@@ -112,6 +112,12 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
 #tree .stg{-webkit-animation:twk 3.4s ease-in-out infinite;animation:twk 3.4s ease-in-out infinite}
 @-webkit-keyframes twk{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes twk{0%,100%{opacity:.35}50%{opacity:1}}
+#lock{position:fixed;left:0;top:0;right:0;bottom:0;z-index:200;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#1b2028 0%,#07080a 80%);color:var(--ink)}
+#lock .in{text-align:center;width:min(86vw,360px)}
+#lock .t{font-size:2.2vmin;letter-spacing:.34em;text-transform:uppercase;color:var(--mute);margin-bottom:4vmin;font-size:max(13px,2.2vmin)}
+#lock input{width:100%;box-sizing:border-box;padding:14px 16px;font-size:20px;text-align:center;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;outline:none;-webkit-appearance:none}
+#lock button{margin-top:16px;width:100%;padding:13px;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:#14110b;background:var(--acc);border:0;border-radius:10px;-webkit-appearance:none}
+#lock .m{min-height:22px;margin-top:14px;font-size:15px;color:#e6a08f}
 #nightDim{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(36,14,0,.5);opacity:0;pointer-events:none;z-index:20;transition:opacity 4s}
 .night #nightDim{opacity:1}
 
@@ -319,6 +325,7 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
   <div id="toast"></div>
 
   <div class="modal" id="settings"><div class="panel" id="setPanel"></div></div>
+  <div id="lock"><form class="in" id="lockForm" autocomplete="off"><div class="t">Çerçeve</div><input id="lockPw" type="password" placeholder="Şifre" autocapitalize="off" autocorrect="off"><button type="submit">Aç</button><div class="m" id="lockMsg"></div></form></div>
   <div class="modal" id="sleep"><div id="sleepClock"></div><div id="sleepNote" style="bottom:3vh;font-size:2.2vmin;color:rgba(255,255,255,.1)"></div></div>
   <div class="modal" id="alarm"><div class="in"><div class="e">Süre doldu</div><div class="m" id="alarmMsg"></div><button class="btn pri" id="alarmOk">Tamam</button></div></div>
   <div class="modal" id="special"><div class="in"><div class="e">Bugün</div><div id="specialMsg"></div></div></div>
@@ -340,19 +347,73 @@ function ghDir(dir){
 }
 function ghPhotos(){
   return ghDir('foto').then(function(a){
-    var out=[];
+    var out=[],MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime'};
     (Array.isArray(a)?a:[]).forEach(function(f){
       if(!f||f.type!=='file'||!f.size)return;
-      var n=f.name,low=n.toLowerCase(),isV=/\.(mp4|m4v|mov)$/.test(low),isP=/\.(jpe?g|png|gif)$/.test(low);
+      var n=f.name,enc=/\.enc$/i.test(n),base=enc?n.replace(/\.enc$/i,''):n,low=base.toLowerCase(),isV=/\.(mp4|m4v|mov)$/.test(low),isP=/\.(jpe?g|png|gif)$/.test(low);
       if(!isV&&!isP)return;
-      var m=n.match(/^(\d{4})-?(\d{2})-?(\d{2})/),t=Math.floor(Date.now()/1000);
+      var m=base.match(/^(\d{4})-?(\d{2})-?(\d{2})/),t=Math.floor(Date.now()/1000);
       if(m&&+m[1]>1990&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=31)t=Math.floor(new Date(+m[1],+m[2]-1,+m[3],12,0,0).getTime()/1000);
-      var e={u:'foto/'+encodeURIComponent(n),n:n,t:t,o:1};
+      var e={u:'foto/'+encodeURIComponent(n),n:base,t:t,o:1};
+      if(enc){e.e=1;e.mime=MIME[low.split('.').pop()]||'application/octet-stream'}
       if(isV)e.v=1;
       out.push(e);
     });
     return out;
   });
+}
+/* ================= kilit: sifreli fotograflar ================= */
+var LOCK=null,CK=null,cs=window.crypto&&(window.crypto.subtle||window.crypto.webkitSubtle),lockP=null,DECQ=[];
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function b64e(u){var s='',i;u=new Uint8Array(u);for(i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function utf8(s){var e=unescape(encodeURIComponent(s)),u=new Uint8Array(e.length),i;for(i=0;i<e.length;i++)u[i]=e.charCodeAt(i);return u}
+function tryKey(key){
+  var raw=b64d(LOCK.check);
+  return cs.decrypt({name:'AES-GCM',iv:raw.subarray(0,12)},key,raw.subarray(12)).then(function(b){
+    var u=new Uint8Array(b),s='',i;for(i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return s==='cerceve-ok'?key:null},function(){return null});
+}
+function lockDerive(pw){
+  return cs.importKey('raw',utf8(pw),'PBKDF2',false,['deriveKey']).then(function(bk){
+    return cs.deriveKey({name:'PBKDF2',salt:b64d(LOCK.salt),iterations:LOCK.iter,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])});
+}
+function askPassword(){
+  return new Promise(function(resolve){
+    var box=document.getElementById('lock'),inp=document.getElementById('lockPw'),msg=document.getElementById('lockMsg'),busy=false;
+    box.style.display='flex';
+    document.getElementById('lockForm').onsubmit=function(ev){
+      ev.preventDefault();if(busy)return;busy=true;msg.textContent='';
+      lockDerive(inp.value).then(tryKey).then(function(k){
+        busy=false;
+        if(!k){msg.textContent='Şifre yanlış';inp.value='';inp.focus();return}
+        CK=k;try{cs.exportKey('raw',k).then(function(r){try{localStorage.setItem('cerceve.kk',b64e(r))}catch(e){}})}catch(e){}
+        box.style.display='none';inp.value='';resolve();
+      },function(){busy=false;msg.textContent='Şifre çözülemedi'});
+      return false;
+    };
+    setTimeout(function(){try{inp.focus()}catch(e){}},300);
+  });
+}
+function lockReady(){
+  if(lockP)return lockP;
+  lockP=getJSON('foto/kilit.json').then(function(l){LOCK=l},function(){LOCK=null}).then(function(){
+    if(!LOCK)return;
+    if(!cs){document.getElementById('lock').style.display='flex';document.getElementById('lockMsg').textContent='Bu tarayıcı şifre çözmeyi desteklemiyor';return new Promise(function(){})}
+    var saved=null;try{saved=localStorage.getItem('cerceve.kk')}catch(e){}
+    var p=saved?cs.importKey('raw',b64d(saved),{name:'AES-GCM'},true,['decrypt']).then(tryKey,function(){return null}):Promise.resolve(null);
+    return p.then(function(k){if(k){CK=k;return}return askPassword()});
+  });
+  return lockP;
+}
+function decUrl(p){
+  if(!p.e)return Promise.resolve(p.u);
+  if(p.du)return Promise.resolve(p.du);
+  if(!CK)return Promise.reject(new Error('kilit'));
+  return fetch(p.u).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(function(buf){
+    var u=new Uint8Array(buf);return cs.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},CK,u.subarray(12))}).then(function(pt){
+    var url=URL.createObjectURL(new Blob([pt],{type:p.mime}));
+    p.du=url;DECQ.push(p);
+    while(DECQ.length>8){var o=DECQ.shift();if(o!==p&&o.du){try{URL.revokeObjectURL(o.du)}catch(e){}o.du=null}}
+    return url});
 }
 function ghMusic(){
   return ghDir('muzik').then(function(a){
@@ -837,7 +898,7 @@ function applyList(l,force){
   if(!slideTimer&&!vidBusy)nextSlide();
 }
 function loadPhotos(){
-  return ghPhotos().then(function(l){
+  return lockReady().then(ghPhotos).then(function(l){
     try{localStorage.setItem('cerceve.liste',JSON.stringify(l))}catch(e){}
     applyList(l,false);
   }).catch(function(){
@@ -857,14 +918,14 @@ function nextSlide(){
   var to=setTimeout(function(){if(done)return;done=true;img.onload=img.onerror=null;fail()},25000);
   img.onload=function(){if(done)return;done=true;clearTimeout(to);fails=0;showSlide(p,img);slideTimer=setTimeout(nextSlide,S.interval*1000)};
   img.onerror=function(){if(done)return;done=true;clearTimeout(to);fail()};
-  img.src=p.u;
+  decUrl(p).then(function(u){if(!done)img.src=u},function(){if(done)return;done=true;clearTimeout(to);fail()});
 }
 function showSlide(p,img){
-  var back=layers[1-front],old=layers[front],bg=$('.bg',back),fg=$('.fg',back),url='url("'+p.u+'")';
+  var back=layers[1-front],old=layers[front],bg=$('.bg',back),fg=$('.fg',back),url='url("'+(p.du||p.u)+'")';
   var mode=S.frame==='karisik'?['tam','gal','cine'][Math.floor(Math.random()*3)]:(S.frame||'tam');
   back.className='layer '+mode;
   var pg0=$('#pg0');pg0.classList.remove('cine');if(mode==='cine')pg0.classList.add('cine');
-  if(mode==='gal'){var pw=$('.pw',back),dd=new Date(p.t*1000);$('img',pw).src=p.u;$('.cap',pw).textContent=dd.getDate()+' '+MON[dd.getMonth()]+' '+dd.getFullYear()}
+  if(mode==='gal'){var pw=$('.pw',back),dd=new Date(p.t*1000);$('img',pw).src=(p.du||p.u);$('.cap',pw).textContent=dd.getDate()+' '+MON[dd.getMonth()]+' '+dd.getFullYear()}
   bg.style.backgroundImage=url;fg.style.backgroundImage=url;
   var ar=img.naturalWidth/img.naturalHeight,sr=window.innerWidth/window.innerHeight,cover=Math.abs(ar/sr-1)<0.4;
   fg.style.backgroundSize=cover?'cover':'contain';bg.style.display=cover?'none':'block';
@@ -902,9 +963,13 @@ function playVideo(p){
     front=1-front;todayBadge(p);
     mx=setTimeout(finish,(Number(CFG.videoMaxSn)||60)*1000);
   };
-  v.muted=true;v.defaultMuted=true;v.src=p.u;
-  var pr;try{v.load();pr=v.play()}catch(e){bad();return}
-  if(pr&&pr.catch)pr.catch(function(){bad()});
+  v.muted=true;v.defaultMuted=true;
+  decUrl(p).then(function(u){
+    if(done)return;
+    v.src=u;
+    var pr;try{v.load();pr=v.play()}catch(e){bad();return}
+    if(pr&&pr.catch)pr.catch(function(){bad()});
+  },function(){bad()});
 }
 
 
@@ -1216,7 +1281,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev01. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev02. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
