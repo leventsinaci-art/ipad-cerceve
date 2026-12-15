@@ -1,65 +1,1976 @@
 [
-  {
-    "ad": "Menemen",
-    "sure": "15 dk",
-    "porsiyon": "2 kişilik",
-    "malzemeler": [
-      "3 yumurta",
-      "2 orta boy domates",
-      "2 sivri biber",
-      "1 yemek kaşığı tereyağı veya zeytinyağı",
-      "Tuz, pul biber"
-    ],
-    "adimlar": [
-      { "t": "Biberleri ince doğrayın, domatesleri küçük küp küp kesin." },
-      { "t": "Tavada yağı eritin, biberleri ekleyip 3 dakika kavurun.", "dk": 3 },
-      { "t": "Domatesleri ekleyin, suyunu çekene kadar yaklaşık 8 dakika pişirin.", "dk": 8 },
-      { "t": "Tuz ve pul biberi ekleyin, yumurtaları üzerine kırın." },
-      { "t": "Hafifçe karıştırarak 2 ila 3 dakika pişirin. Yumurtalar kıvamına gelince hemen servis edin.", "dk": 3 }
-    ]
-  },
-  {
-    "ad": "Mercimek çorbası",
-    "sure": "40 dk",
-    "porsiyon": "4 kişilik",
-    "malzemeler": [
-      "1 su bardağı kırmızı mercimek",
-      "1 soğan",
-      "1 havuç",
-      "1 küçük patates",
-      "1 yemek kaşığı salça",
-      "2 yemek kaşığı sıvı yağ",
-      "5 su bardağı sıcak su",
-      "Tuz, kimyon, pul biber, limon"
-    ],
-    "adimlar": [
-      { "t": "Soğan, havuç ve patatesi küçük doğrayın. Mercimeği yıkayıp süzün." },
-      { "t": "Tencerede yağı ısıtın, soğanı 3 dakika kavurun.", "dk": 3 },
-      { "t": "Salçayı ekleyip 1 dakika kavurun.", "dk": 1 },
-      { "t": "Havuç, patates ve mercimeği ekleyin, sıcak suyu ilave edin." },
-      { "t": "Kaynayınca ateşi kısın, kapağı aralık bırakıp 25 dakika pişirin.", "dk": 25 },
-      { "t": "Blender ile pürüzsüz hale getirin, tuz ve kimyonu ekleyip 5 dakika daha kaynatın.", "dk": 5 },
-      { "t": "Üzerine pul biber ve limon sıkarak servis edin." }
-    ]
-  },
-  {
-    "ad": "Sebzeli tavuk sote",
-    "sure": "30 dk",
-    "porsiyon": "2 kişilik",
-    "malzemeler": [
-      "400 gram tavuk göğsü, küp doğranmış",
-      "1 soğan",
-      "2 biber",
-      "2 domates",
-      "2 yemek kaşığı sıvı yağ",
-      "Tuz, karabiber, kekik"
-    ],
-    "adimlar": [
-      { "t": "Tavuk küplerini tuz ve karabiberle harmanlayın. Sebzeleri doğrayın." },
-      { "t": "Geniş tavada yağı iyice ısıtın, tavukları yüksek ateşte 6 ila 7 dakika mühürleyin.", "dk": 7 },
-      { "t": "Soğan ve biberleri ekleyip 5 dakika çevirin.", "dk": 5 },
-      { "t": "Domatesleri, kekiği ve gerekirse tuzu ekleyin." },
-      { "t": "Kapağı kapatıp kısık ateşte 15 dakika pişirin. Sıcak servis edin.", "dk": 15 }
-    ]
-  }
+ {
+  "ad": "Mercimek çorbası",
+  "kat": "Çorbalar",
+  "sure": "40 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "1 su bardağı kırmızı mercimek",
+   "1 soğan",
+   "1 havuç",
+   "1 küçük patates",
+   "1 yemek kaşığı salça",
+   "2 yemek kaşığı sıvı yağ",
+   "5 su bardağı sıcak su",
+   "Tuz, kimyon, pul biber, limon"
+  ],
+  "adimlar": [
+   {
+    "t": "Soğan, havuç ve patatesi küçük doğrayın. Mercimeği yıkayıp süzün."
+   },
+   {
+    "t": "Tencerede yağı ısıtın, soğanı 3 dakika kavurun.",
+    "dk": 3
+   },
+   {
+    "t": "Salçayı ekleyip 1 dakika kavurun.",
+    "dk": 1
+   },
+   {
+    "t": "Havuç, patates ve mercimeği ekleyin, sıcak suyu ilave edin."
+   },
+   {
+    "t": "Kaynayınca ateşi kısın, kapağı aralık bırakıp 25 dakika pişirin.",
+    "dk": 25
+   },
+   {
+    "t": "Blender ile pürüzsüz hale getirin, tuz ve kimyonu ekleyip 5 dakika daha kaynatın.",
+    "dk": 5
+   },
+   {
+    "t": "Üzerine pul biber ve limon sıkarak servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Ezogelin çorbası",
+  "kat": "Çorbalar",
+  "sure": "45 dk",
+  "porsiyon": "5 kişilik",
+  "malzemeler": [
+   "1 su bardağı kırmızı mercimek",
+   "2 yemek kaşığı pirinç",
+   "2 yemek kaşığı ince bulgur",
+   "1 soğan",
+   "1 yemek kaşığı domates salçası",
+   "1 yemek kaşığı biber salçası",
+   "3 yemek kaşığı tereyağı veya sıvı yağ",
+   "7 su bardağı sıcak su veya et suyu",
+   "1 yemek kaşığı kuru nane, 1 tatlı kaşığı pul biber",
+   "Tuz, karabiber"
+  ],
+  "adimlar": [
+   {
+    "t": "Mercimek, pirinç ve bulguru yıkayıp süzün. Soğanı ince doğrayın."
+   },
+   {
+    "t": "Yağın yarısında soğanı 3 dakika kavurun.",
+    "dk": 3
+   },
+   {
+    "t": "Salçaları ekleyip 2 dakika kavurun.",
+    "dk": 2
+   },
+   {
+    "t": "Mercimek, pirinç, bulgur ve sıcak suyu ekleyin, kaynamaya bırakın."
+   },
+   {
+    "t": "Kısık ateşte, ara ara karıştırarak 30 dakika pişirin. Ezogelin süzülmez, taneli kalır.",
+    "dk": 30
+   },
+   {
+    "t": "Tuz ve karabiberi ekleyin. Kalan yağda nane ve pul biberi 30 saniye kızdırıp çorbanın üzerine gezdirin."
+   },
+   {
+    "t": "Limonla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Yayla çorbası",
+  "kat": "Çorbalar",
+  "sure": "35 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "1/2 su bardağı pirinç",
+   "1,5 su bardağı yoğurt",
+   "1 yumurta sarısı",
+   "1 yemek kaşığı un",
+   "6 su bardağı su veya tavuk suyu",
+   "2 yemek kaşığı tereyağı",
+   "1 yemek kaşığı kuru nane",
+   "Tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Pirinci yıkayın, suyla birlikte tencereye alın ve 15 dakika haşlayın.",
+    "dk": 15
+   },
+   {
+    "t": "Ayrı bir kapta yoğurt, yumurta sarısı ve unu pürüzsüz olana dek çırpın."
+   },
+   {
+    "t": "Tencereden birkaç kepçe sıcak suyu yavaş yavaş yoğurda ekleyip çırpın. Bu ılıştırma yoğurdun kesilmesini önler."
+   },
+   {
+    "t": "Ilıştırılmış yoğurdu sürekli karıştırarak tencereye dökün. Kaynayana kadar karıştırmayı bırakmayın."
+   },
+   {
+    "t": "Kaynadıktan sonra kısık ateşte 5 dakika pişirin, tuzunu ekleyin.",
+    "dk": 5
+   },
+   {
+    "t": "Tereyağını eritip naneyi ekleyin, çorbanın üzerine gezdirerek servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Tarhana çorbası",
+  "kat": "Çorbalar",
+  "sure": "20 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "4 yemek kaşığı ev tarhanası",
+   "1 yemek kaşığı salça",
+   "2 yemek kaşığı tereyağı",
+   "5 su bardağı su veya et suyu",
+   "Tuz, pul biber, kuru nane"
+  ],
+  "adimlar": [
+   {
+    "t": "Tarhanayı 1 su bardağı ılık suyla karıştırıp 10 dakika bekletin.",
+    "dk": 10
+   },
+   {
+    "t": "Tencerede tereyağının yarısını eritin, salçayı 1 dakika kavurun.",
+    "dk": 1
+   },
+   {
+    "t": "Kalan suyu ekleyin, kaynayınca ıslattığınız tarhanayı karıştırarak ilave edin."
+   },
+   {
+    "t": "Topaklanmaması için sık sık karıştırarak 10 dakika pişirin.",
+    "dk": 10
+   },
+   {
+    "t": "Kalan tereyağında pul biber ve naneyi kızdırıp üzerine gezdirin."
+   }
+  ]
+ },
+ {
+  "ad": "Domates çorbası",
+  "kat": "Çorbalar",
+  "sure": "30 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "5 olgun domates (rendelenmiş)",
+   "2 yemek kaşığı tereyağı",
+   "2 yemek kaşığı un",
+   "1 yemek kaşığı domates salçası",
+   "4 su bardağı sıcak su",
+   "1 su bardağı süt",
+   "Tuz, karabiber",
+   "Üzeri için rendelenmiş kaşar"
+  ],
+  "adimlar": [
+   {
+    "t": "Tereyağını eritin, unu ekleyip kokusu çıkana kadar 2 dakika kavurun.",
+    "dk": 2
+   },
+   {
+    "t": "Salçayı ekleyip 1 dakika daha kavurun.",
+    "dk": 1
+   },
+   {
+    "t": "Rendelenmiş domatesleri ekleyin, 5 dakika pişirin.",
+    "dk": 5
+   },
+   {
+    "t": "Sıcak suyu karıştırarak ekleyin. Kaynayınca kısık ateşte 15 dakika pişirin.",
+    "dk": 15
+   },
+   {
+    "t": "Sütü ekleyip bir taşım kaynatın, tuz ve karabiberle tatlandırın."
+   },
+   {
+    "t": "Kaşar rendesiyle servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Şehriyeli tavuk çorbası",
+  "kat": "Çorbalar",
+  "sure": "50 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 tavuk but veya 1 göğüs",
+   "1/2 su bardağı arpa şehriye",
+   "1 havuç (rendelenmiş)",
+   "2 yemek kaşığı tereyağı",
+   "7 su bardağı su",
+   "Yarım limon",
+   "Tuz, karabiber, maydanoz"
+  ],
+  "adimlar": [
+   {
+    "t": "Tavuğu suyla tencereye koyun, köpüğünü alarak 35 dakika haşlayın.",
+    "dk": 35
+   },
+   {
+    "t": "Tavuğu çıkarın, kemik ve derisini ayırıp didikleyin. Suyunu süzün."
+   },
+   {
+    "t": "Tereyağında rendelenmiş havucu 2 dakika çevirin, şehriyeyi ekleyip 1 dakika kavurun.",
+    "dk": 2
+   },
+   {
+    "t": "Tavuk suyunu ekleyin, şehriyeler yumuşayana kadar 10 dakika pişirin.",
+    "dk": 10
+   },
+   {
+    "t": "Didiklenmiş tavuğu, tuz ve karabiberi ekleyin. Limon ve maydanozla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Karnıyarık",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 10 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "6 bostan patlıcan",
+   "300 gram kıyma",
+   "1 soğan",
+   "2 sivri biber",
+   "2 domates",
+   "2 diş sarımsak",
+   "1 yemek kaşığı salça",
+   "Kızartmak için sıvı yağ",
+   "1 su bardağı sıcak su",
+   "Tuz, karabiber"
+  ],
+  "adimlar": [
+   {
+    "t": "Patlıcanları alacalı soyun, tuzlu suda 20 dakika bekletip kurulayın.",
+    "dk": 20
+   },
+   {
+    "t": "Patlıcanları her yanı kızarana kadar yağda kızartın, kağıt havluya alın."
+   },
+   {
+    "t": "Soğanı ve biberleri doğrayın. Kıymayı suyunu çekene kadar kavurun, soğanı ekleyip 4 dakika daha pişirin.",
+    "dk": 4
+   },
+   {
+    "t": "Sarımsak, yarım salça, doğranmış domatesin yarısı ve biberleri ekleyin. Tuz ve karabiberle 5 dakika pişirin.",
+    "dk": 5
+   },
+   {
+    "t": "Patlıcanları fırın kabına dizin, ortalarını yarıp iç harcı doldurun. Üzerlerine domates ve biber dilimleri koyun."
+   },
+   {
+    "t": "Kalan salçayı sıcak suyla açıp kabın dibine dökün."
+   },
+   {
+    "t": "Önceden ısıtılmış 180 derece fırında 25 dakika pişirin.",
+    "dk": 25
+   }
+  ]
+ },
+ {
+  "ad": "İzmir köfte",
+  "kat": "Ana yemekler",
+  "sure": "1 sa",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "500 gram kıyma",
+   "1 soğan (rendelenmiş)",
+   "1 dilim bayat ekmek içi",
+   "1 yumurta",
+   "3 patates",
+   "3 sivri biber",
+   "2 domates",
+   "1 yemek kaşığı salça",
+   "1,5 su bardağı sıcak su",
+   "Tuz, karabiber, kimyon"
+  ],
+  "adimlar": [
+   {
+    "t": "Kıyma, soğan, ıslatılıp sıkılmış ekmek, yumurta ve baharatları yoğurun. 15 dakika dinlendirin.",
+    "dk": 15
+   },
+   {
+    "t": "Uzun köfteler şekillendirin. Patatesleri elma dilimi doğrayın."
+   },
+   {
+    "t": "Köfteleri ve patatesleri hafifçe kızartın ya da fırında 15 dakika ön pişirin.",
+    "dk": 15
+   },
+   {
+    "t": "Fırın kabına köfte, patates, biber ve domates dilimlerini sırayla dizin."
+   },
+   {
+    "t": "Salçayı sıcak su, tuz ve karabiberle açıp üzerine dökün."
+   },
+   {
+    "t": "180 derece fırında 30 dakika pişirin.",
+    "dk": 30
+   }
+  ]
+ },
+ {
+  "ad": "Kuru fasulye",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 30 dk (+ gece ıslatma)",
+  "porsiyon": "5 kişilik",
+  "malzemeler": [
+   "2 su bardağı kuru fasulye",
+   "250 gram kuşbaşı et veya pastırma (isteğe bağlı)",
+   "1 büyük soğan",
+   "1 yemek kaşığı domates salçası",
+   "1 yemek kaşığı biber salçası",
+   "3 yemek kaşığı tereyağı veya sıvı yağ",
+   "5 su bardağı sıcak su",
+   "Tuz, pul biber"
+  ],
+  "adimlar": [
+   {
+    "t": "Fasulyeyi bir gece önceden bol suda ıslatın."
+   },
+   {
+    "t": "Fasulyeyi 15 dakika haşlayıp süzün.",
+    "dk": 15
+   },
+   {
+    "t": "Tencerede yağı ısıtın; et kullanıyorsanız suyunu çekene kadar kavurun."
+   },
+   {
+    "t": "Soğanı ekleyip 4 dakika kavurun, salçaları ekleyip 2 dakika daha çevirin.",
+    "dk": 4
+   },
+   {
+    "t": "Fasulyeyi ve sıcak suyu ekleyin. Kaynayınca kısık ateşte 1 saat pişirin. Tuzu son 15 dakikada ekleyin.",
+    "dk": 60
+   },
+   {
+    "t": "Pilav ve turşuyla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Hünkâr beğendi",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 30 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "600 gram kuşbaşı dana eti",
+   "1 soğan",
+   "2 domates",
+   "1 yemek kaşığı salça",
+   "2 su bardağı sıcak su",
+   "Beğendi için: 4 patlıcan, 2 yemek kaşığı tereyağı, 2 yemek kaşığı un, 1,5 su bardağı süt, 1 avuç rendelenmiş kaşar",
+   "Tuz, karabiber"
+  ],
+  "adimlar": [
+   {
+    "t": "Eti yağsız tencerede suyunu salıp çekene kadar kavurun."
+   },
+   {
+    "t": "Soğanı ekleyip 5 dakika, salçayı ekleyip 1 dakika kavurun.",
+    "dk": 5
+   },
+   {
+    "t": "Domatesleri ve sıcak suyu ekleyin, et yumuşayana kadar kısık ateşte 1 saat pişirin.",
+    "dk": 60
+   },
+   {
+    "t": "Bu sırada patlıcanları ocakta veya fırında közleyin, kabuklarını soyup ince doğrayın."
+   },
+   {
+    "t": "Tereyağında unu 2 dakika kavurun, sütü çırparak ekleyin ve koyulaşana dek karıştırın.",
+    "dk": 2
+   },
+   {
+    "t": "Patlıcanı ve kaşarı ekleyip 3 dakika pişirin, tuzunu ayarlayın.",
+    "dk": 3
+   },
+   {
+    "t": "Beğendiyi tabağa yayın, ortasına eti koyarak servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Kadınbudu köfte",
+  "kat": "Ana yemekler",
+  "sure": "45 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "500 gram kıyma",
+   "1/2 su bardağı pirinç",
+   "1 soğan (rendelenmiş)",
+   "2 yumurta",
+   "Kaplamak için un",
+   "Kızartmak için sıvı yağ",
+   "Tuz, karabiber, kimyon"
+  ],
+  "adimlar": [
+   {
+    "t": "Pirinci 10 dakika haşlayıp süzün.",
+    "dk": 10
+   },
+   {
+    "t": "Kıymanın yarısını soğanla birlikte 5 dakika kavurup soğutun.",
+    "dk": 5
+   },
+   {
+    "t": "Pişmiş kıyma, çiğ kıyma, pirinç, 1 yumurta ve baharatları yoğurun."
+   },
+   {
+    "t": "Yumurta büyüklüğünde parçalar alıp yassı oval köfteler yapın."
+   },
+   {
+    "t": "Köfteleri una bulayıp çırpılmış yumurtaya batırın."
+   },
+   {
+    "t": "Kızgın yağda iki yüzünü 3'er dakika kızartın.",
+    "dk": 3
+   }
+  ]
+ },
+ {
+  "ad": "Fırında tavuk ve patates",
+  "kat": "Ana yemekler",
+  "sure": "1 sa",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "4 tavuk but (derili)",
+   "4 patates",
+   "1 soğan",
+   "2 yemek kaşığı salça",
+   "4 yemek kaşığı zeytinyağı",
+   "1 su bardağı sıcak su",
+   "2 diş sarımsak",
+   "Tuz, karabiber, kekik, toz kırmızı biber"
+  ],
+  "adimlar": [
+   {
+    "t": "Salça, zeytinyağı, ezilmiş sarımsak ve baharatları karıştırıp sos yapın."
+   },
+   {
+    "t": "Tavukları sosun yarısıyla ovun, 15 dakika bekletin.",
+    "dk": 15
+   },
+   {
+    "t": "Patatesleri ve soğanı iri doğrayıp kalan sosla harmanlayın."
+   },
+   {
+    "t": "Fırın kabına önce patatesleri, üzerine tavukları yerleştirin. Sıcak suyu kenardan dökün."
+   },
+   {
+    "t": "200 derece fırında 45 dakika, tavuk derisi kızarana kadar pişirin.",
+    "dk": 45
+   }
+  ]
+ },
+ {
+  "ad": "Tas kebabı",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 30 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "600 gram kuşbaşı dana eti",
+   "2 soğan",
+   "2 domates",
+   "1 yemek kaşığı salça",
+   "2 yemek kaşığı tereyağı",
+   "2 su bardağı sıcak su",
+   "Tuz, karabiber, kekik"
+  ],
+  "adimlar": [
+   {
+    "t": "Eti yüksek ateşte suyunu salıp çekene kadar kavurun."
+   },
+   {
+    "t": "Tereyağı ve doğranmış soğanı ekleyip 5 dakika kavurun.",
+    "dk": 5
+   },
+   {
+    "t": "Salçayı ekleyip 1 dakika kavurun.",
+    "dk": 1
+   },
+   {
+    "t": "Rendelenmiş domates, sıcak su, tuz ve karabiberi ekleyin."
+   },
+   {
+    "t": "Kapağı kapalı, kısık ateşte et lokum gibi olana dek 1 saat pişirin.",
+    "dk": 60
+   },
+   {
+    "t": "Kekik serpip pilavla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Musakka",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 10 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "4 patlıcan",
+   "300 gram kıyma",
+   "1 soğan",
+   "2 sivri biber",
+   "2 domates",
+   "1 yemek kaşığı salça",
+   "1 su bardağı sıcak su",
+   "Kızartmak için sıvı yağ",
+   "Tuz, karabiber"
+  ],
+  "adimlar": [
+   {
+    "t": "Patlıcanları alacalı soyup halka doğrayın, tuzlu suda 20 dakika bekletip kurulayın.",
+    "dk": 20
+   },
+   {
+    "t": "Patlıcanları kızartıp kağıt havluya alın."
+   },
+   {
+    "t": "Kıymayı kavurun, soğan ve biberi ekleyip 5 dakika pişirin. Domatesin yarısını, tuz ve karabiberi ekleyin.",
+    "dk": 5
+   },
+   {
+    "t": "Fırın kabına bir kat patlıcan, bir kat kıyma dizin. En üste domates dilimleri koyun."
+   },
+   {
+    "t": "Salçayı sıcak suyla açıp üzerine dökün."
+   },
+   {
+    "t": "180 derece fırında 30 dakika pişirin.",
+    "dk": 30
+   }
+  ]
+ },
+ {
+  "ad": "Etli biber dolması",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 15 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "10 dolmalık biber",
+   "250 gram kıyma",
+   "1 su bardağı pirinç",
+   "1 soğan (rendelenmiş)",
+   "2 domates",
+   "1 yemek kaşığı salça",
+   "3 yemek kaşığı zeytinyağı",
+   "2 su bardağı sıcak su",
+   "Tuz, karabiber, nane, maydanoz"
+  ],
+  "adimlar": [
+   {
+    "t": "Biberlerin saplarını kapak gibi kesip çekirdeklerini çıkarın."
+   },
+   {
+    "t": "Kıyma, yıkanmış pirinç, soğan, bir domatesin rendesi, yarım salça, yağ ve baharatları yoğurun."
+   },
+   {
+    "t": "Biberleri dörtte üçüne kadar doldurun, kapaklarını kapatın. Tencereye dik dizin."
+   },
+   {
+    "t": "Kalan salçayı sıcak suyla açıp biberlerin üzerine dökün, üzerlerine ters bir tabak kapatın."
+   },
+   {
+    "t": "Kaynayınca kısık ateşte 45 dakika pişirin.",
+    "dk": 45
+   },
+   {
+    "t": "10 dakika demlendirip yoğurtla servis edin.",
+    "dk": 10
+   }
+  ]
+ },
+ {
+  "ad": "Taze fasulye (etli)",
+  "kat": "Ana yemekler",
+  "sure": "1 sa",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "750 gram taze fasulye",
+   "250 gram kuşbaşı et",
+   "1 soğan",
+   "2 domates",
+   "1 yemek kaşığı salça",
+   "2 yemek kaşığı sıvı yağ",
+   "1,5 su bardağı sıcak su",
+   "Tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Fasulyelerin uçlarını ve kenar liflerini temizleyip doğrayın."
+   },
+   {
+    "t": "Eti yağda suyunu çekene kadar kavurun, soğanı ekleyip 4 dakika daha kavurun.",
+    "dk": 4
+   },
+   {
+    "t": "Salça ve rendelenmiş domatesleri ekleyip 3 dakika pişirin.",
+    "dk": 3
+   },
+   {
+    "t": "Fasulyeleri, tuzu ve sıcak suyu ekleyin."
+   },
+   {
+    "t": "Kapağı kapalı, kısık ateşte 40 dakika pişirin.",
+    "dk": 40
+   }
+  ]
+ },
+ {
+  "ad": "Mantı",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 30 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "Hamur: 3 su bardağı un, 1 yumurta, 1 su bardağı ılık su, 1 çay kaşığı tuz",
+   "İç: 250 gram kıyma, 1 küçük soğan (rendelenmiş), tuz, karabiber",
+   "Sos: 2 su bardağı sarımsaklı yoğurt",
+   "3 yemek kaşığı tereyağı, 1 yemek kaşığı salça, pul biber, kuru nane"
+  ],
+  "adimlar": [
+   {
+    "t": "Hamur malzemelerini yoğurun, üzerini örtüp 30 dakika dinlendirin.",
+    "dk": 30
+   },
+   {
+    "t": "Kıymayı soğan ve baharatlarla yoğurun."
+   },
+   {
+    "t": "Hamuru ince açıp 2 santimlik kareler kesin. Her kareye nohut kadar iç koyup dört ucunu birleştirerek kapatın."
+   },
+   {
+    "t": "Kaynayan tuzlu suda mantıları 12 dakika haşlayın.",
+    "dk": 12
+   },
+   {
+    "t": "Tereyağını eritip salça ve pul biberi 1 dakika çevirin.",
+    "dk": 1
+   },
+   {
+    "t": "Süzülmüş mantının üzerine sarımsaklı yoğurt ve tereyağlı sosu gezdirin, nane serpin."
+   }
+  ]
+ },
+ {
+  "ad": "Etli nohut",
+  "kat": "Ana yemekler",
+  "sure": "1 sa 20 dk (+ gece ıslatma)",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 su bardağı nohut",
+   "250 gram kuşbaşı et",
+   "1 soğan",
+   "1 yemek kaşığı salça",
+   "2 yemek kaşığı tereyağı",
+   "4 su bardağı sıcak su",
+   "Tuz, pul biber"
+  ],
+  "adimlar": [
+   {
+    "t": "Nohutu bir gece önceden ıslatın, sonra 20 dakika haşlayıp süzün.",
+    "dk": 20
+   },
+   {
+    "t": "Eti tereyağında suyunu çekene kadar kavurun."
+   },
+   {
+    "t": "Soğanı ekleyip 4 dakika, salçayı ekleyip 1 dakika kavurun.",
+    "dk": 4
+   },
+   {
+    "t": "Nohut ve sıcak suyu ekleyin. Kısık ateşte nohutlar yumuşayana kadar 50 dakika pişirin.",
+    "dk": 50
+   },
+   {
+    "t": "Tuzunu ayarlayıp pirinç pilavıyla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Sebzeli tavuk sote",
+  "kat": "Ana yemekler",
+  "sure": "30 dk",
+  "porsiyon": "2 kişilik",
+  "malzemeler": [
+   "400 gram tavuk göğsü, küp doğranmış",
+   "1 soğan",
+   "2 biber",
+   "2 domates",
+   "2 yemek kaşığı sıvı yağ",
+   "Tuz, karabiber, kekik"
+  ],
+  "adimlar": [
+   {
+    "t": "Tavuk küplerini tuz ve karabiberle harmanlayın. Sebzeleri doğrayın."
+   },
+   {
+    "t": "Geniş tavada yağı iyice ısıtın, tavukları yüksek ateşte 7 dakika mühürleyin.",
+    "dk": 7
+   },
+   {
+    "t": "Soğan ve biberleri ekleyip 5 dakika çevirin.",
+    "dk": 5
+   },
+   {
+    "t": "Domatesleri, kekiği ve gerekirse tuzu ekleyin."
+   },
+   {
+    "t": "Kapağı kapatıp kısık ateşte 15 dakika pişirin.",
+    "dk": 15
+   }
+  ]
+ },
+ {
+  "ad": "Türlü",
+  "kat": "Ana yemekler",
+  "sure": "1 sa",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "1 patlıcan",
+   "2 kabak",
+   "2 patates",
+   "1 havuç",
+   "200 gram taze fasulye",
+   "3 sivri biber",
+   "1 soğan",
+   "2 domates",
+   "1 yemek kaşığı salça",
+   "4 yemek kaşığı zeytinyağı",
+   "1 su bardağı sıcak su",
+   "Tuz, karabiber"
+  ],
+  "adimlar": [
+   {
+    "t": "Tüm sebzeleri iri küp doğrayın. Patlıcanı tuzlu suda 15 dakika bekletin.",
+    "dk": 15
+   },
+   {
+    "t": "Zeytinyağında soğanı 3 dakika kavurun, salçayı ekleyin.",
+    "dk": 3
+   },
+   {
+    "t": "Havuç, patates ve fasulyeyi ekleyip 5 dakika çevirin.",
+    "dk": 5
+   },
+   {
+    "t": "Patlıcan, kabak, biber, domates, tuz ve sıcak suyu ekleyin."
+   },
+   {
+    "t": "Kapağı kapalı, kısık ateşte 35 dakika pişirin.",
+    "dk": 35
+   }
+  ]
+ },
+ {
+  "ad": "İmam bayıldı",
+  "kat": "Zeytinyağlılar",
+  "sure": "1 sa 15 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "4 bostan patlıcan",
+   "3 soğan",
+   "5 diş sarımsak",
+   "3 domates",
+   "2 sivri biber",
+   "1/2 su bardağı zeytinyağı",
+   "1 tatlı kaşığı şeker",
+   "1/2 su bardağı sıcak su",
+   "Tuz, maydanoz"
+  ],
+  "adimlar": [
+   {
+    "t": "Patlıcanları alacalı soyun, tuzlu suda 20 dakika bekletip kurulayın.",
+    "dk": 20
+   },
+   {
+    "t": "Patlıcanları zeytinyağında her yanı hafifçe kızarana dek çevirin."
+   },
+   {
+    "t": "Soğanı piyaz doğrayıp kalan zeytinyağında sarımsakla 8 dakika yumuşatın.",
+    "dk": 8
+   },
+   {
+    "t": "Doğranmış domates, biber, şeker ve tuzu ekleyip 5 dakika pişirin, maydanozu katın.",
+    "dk": 5
+   },
+   {
+    "t": "Patlıcanları yarıp içlerini harçla doldurun, tencere veya fırın kabına dizin. Sıcak suyu dökün."
+   },
+   {
+    "t": "Kısık ateşte ya da 180 derece fırında 35 dakika pişirin.",
+    "dk": 35
+   },
+   {
+    "t": "Soğuk veya ılık servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Zeytinyağlı taze fasulye",
+  "kat": "Zeytinyağlılar",
+  "sure": "50 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "750 gram taze fasulye",
+   "1 soğan",
+   "3 domates",
+   "1/2 su bardağı zeytinyağı",
+   "1 tatlı kaşığı şeker",
+   "1/2 su bardağı sıcak su",
+   "Tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Fasulyeleri ayıklayıp doğrayın. Soğanı yarım ay, domatesleri küp doğrayın."
+   },
+   {
+    "t": "Zeytinyağında soğanı 4 dakika kavurun.",
+    "dk": 4
+   },
+   {
+    "t": "Fasulyeyi ekleyip 5 dakika çevirin.",
+    "dk": 5
+   },
+   {
+    "t": "Domates, şeker, tuz ve sıcak suyu ekleyin."
+   },
+   {
+    "t": "Kapağı kapalı, kısık ateşte 35 dakika pişirin.",
+    "dk": 35
+   },
+   {
+    "t": "Tencerede soğumaya bırakıp soğuk servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Zeytinyağlı yaprak sarma",
+  "kat": "Zeytinyağlılar",
+  "sure": "1 sa 45 dk",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "300 gram salamura asma yaprağı",
+   "2 su bardağı pirinç",
+   "3 soğan",
+   "1 su bardağı zeytinyağı",
+   "2 yemek kaşığı kuş üzümü",
+   "2 yemek kaşığı dolmalık fıstık",
+   "1 tatlı kaşığı şeker",
+   "Nane, dereotu, karabiber, yenibahar, tarçın",
+   "1 limon",
+   "3 su bardağı sıcak su"
+  ],
+  "adimlar": [
+   {
+    "t": "Yaprakları sıcak suda 5 dakika bekletip tuzunu alın.",
+    "dk": 5
+   },
+   {
+    "t": "Zeytinyağının yarısında ince doğranmış soğanı ve fıstığı 6 dakika kavurun.",
+    "dk": 6
+   },
+   {
+    "t": "Yıkanmış pirinci ekleyip 3 dakika çevirin. Üzüm, baharatlar, şeker ve 1 su bardağı sıcak su ekleyip suyunu çekene dek pişirin.",
+    "dk": 3
+   },
+   {
+    "t": "Ateşten alıp nane ve dereotunu katın, harcı soğutun."
+   },
+   {
+    "t": "Yaprakların damarlı yüzüne az harç koyup kenarlarını kapatarak sıkıca sarın."
+   },
+   {
+    "t": "Sarmaları tencereye sıkı dizin. Kalan zeytinyağı, limon dilimleri ve sıcak suyu ekleyin, üzerine tabak kapatın."
+   },
+   {
+    "t": "Kısık ateşte 45 dakika pişirin, tencerede soğutun.",
+    "dk": 45
+   }
+  ]
+ },
+ {
+  "ad": "Barbunya pilaki",
+  "kat": "Zeytinyağlılar",
+  "sure": "1 sa 10 dk (+ gece ıslatma)",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 su bardağı kuru barbunya",
+   "1 soğan",
+   "2 havuç",
+   "1 patates",
+   "3 diş sarımsak",
+   "1 yemek kaşığı salça",
+   "1/2 su bardağı zeytinyağı",
+   "1 tatlı kaşığı şeker",
+   "3 su bardağı sıcak su",
+   "Tuz, maydanoz"
+  ],
+  "adimlar": [
+   {
+    "t": "Barbunyayı bir gece ıslatın, 20 dakika haşlayıp süzün.",
+    "dk": 20
+   },
+   {
+    "t": "Zeytinyağında soğan ve sarımsağı 4 dakika kavurun, salçayı ekleyin.",
+    "dk": 4
+   },
+   {
+    "t": "Küp doğranmış havuç ve patatesi ekleyip 3 dakika çevirin.",
+    "dk": 3
+   },
+   {
+    "t": "Barbunya, şeker, tuz ve sıcak suyu ekleyin, kısık ateşte 40 dakika pişirin.",
+    "dk": 40
+   },
+   {
+    "t": "Soğuyunca maydanoz serpip servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Zeytinyağlı pırasa",
+  "kat": "Zeytinyağlılar",
+  "sure": "45 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "1 kilo pırasa",
+   "1 havuç",
+   "2 yemek kaşığı pirinç",
+   "1/3 su bardağı zeytinyağı",
+   "1 tatlı kaşığı şeker",
+   "1 su bardağı sıcak su",
+   "Yarım limon",
+   "Tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Pırasaları çapraz doğrayıp bol suda iyice yıkayın. Havucu halka doğrayın."
+   },
+   {
+    "t": "Zeytinyağında havucu 3 dakika çevirin, pırasayı ekleyip 5 dakika kavurun.",
+    "dk": 5
+   },
+   {
+    "t": "Pirinç, şeker, tuz ve sıcak suyu ekleyin."
+   },
+   {
+    "t": "Kapağı kapalı, kısık ateşte 25 dakika pişirin.",
+    "dk": 25
+   },
+   {
+    "t": "Limon sıkıp soğuk servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Şehriyeli pirinç pilavı",
+  "kat": "Pilav ve makarna",
+  "sure": "35 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 su bardağı baldo pirinç",
+   "3 yemek kaşığı arpa şehriye",
+   "2 yemek kaşığı tereyağı",
+   "1 yemek kaşığı sıvı yağ",
+   "3 su bardağı sıcak su veya tavuk suyu",
+   "1 tatlı kaşığı tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Pirinci ılık tuzlu suda 20 dakika bekletip suyu berraklaşana dek yıkayın.",
+    "dk": 20
+   },
+   {
+    "t": "Yağları eritin, şehriyeyi kızarana kadar kavurun."
+   },
+   {
+    "t": "Pirinci ekleyip 3 dakika, taneler şeffaflaşana dek kavurun.",
+    "dk": 3
+   },
+   {
+    "t": "Sıcak suyu ve tuzu ekleyin. Kaynayınca ateşi en aza indirin."
+   },
+   {
+    "t": "Suyunu çekene kadar 15 dakika pişirin.",
+    "dk": 15
+   },
+   {
+    "t": "Kapağın altına kağıt havlu koyup 10 dakika demlendirin.",
+    "dk": 10
+   }
+  ]
+ },
+ {
+  "ad": "Bulgur pilavı",
+  "kat": "Pilav ve makarna",
+  "sure": "35 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 su bardağı pilavlık bulgur",
+   "1 soğan",
+   "2 sivri biber",
+   "1 domates",
+   "1 yemek kaşığı biber salçası",
+   "2 yemek kaşığı tereyağı",
+   "3,5 su bardağı sıcak su",
+   "Tuz, karabiber"
+  ],
+  "adimlar": [
+   {
+    "t": "Tereyağında soğanı 3 dakika, biberi 2 dakika kavurun.",
+    "dk": 3
+   },
+   {
+    "t": "Salça ve rendelenmiş domatesi ekleyip 2 dakika pişirin.",
+    "dk": 2
+   },
+   {
+    "t": "Bulguru ekleyip 2 dakika çevirin."
+   },
+   {
+    "t": "Sıcak su, tuz ve karabiberi ekleyin. Kaynayınca kısık ateşte 15 dakika pişirin.",
+    "dk": 15
+   },
+   {
+    "t": "10 dakika demlendirin.",
+    "dk": 10
+   }
+  ]
+ },
+ {
+  "ad": "Fırın makarna",
+  "kat": "Pilav ve makarna",
+  "sure": "50 dk",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "500 gram burgu veya kalem makarna",
+   "3 yemek kaşığı tereyağı",
+   "3 yemek kaşığı un",
+   "4 su bardağı süt",
+   "2 yumurta",
+   "1,5 su bardağı rendelenmiş kaşar",
+   "Tuz, karabiber"
+  ],
+  "adimlar": [
+   {
+    "t": "Makarnayı tuzlu suda paketteki süreden 2 dakika eksik, yaklaşık 8 dakika haşlayıp süzün.",
+    "dk": 8
+   },
+   {
+    "t": "Tereyağında unu 2 dakika kavurun, sütü çırparak ekleyip koyulaşana dek pişirin.",
+    "dk": 2
+   },
+   {
+    "t": "Sos biraz ılıyınca yumurtaları ve kaşarın yarısını ekleyip çırpın, tuz ve karabiber katın."
+   },
+   {
+    "t": "Makarnayı sosla karıştırıp yağlanmış fırın kabına yayın, kalan kaşarı serpin."
+   },
+   {
+    "t": "200 derece fırında üzeri kızarana kadar 25 dakika pişirin.",
+    "dk": 25
+   }
+  ]
+ },
+ {
+  "ad": "Sigara böreği",
+  "kat": "Hamur işleri",
+  "sure": "35 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "3 yufka",
+   "250 gram beyaz peynir",
+   "1 demet maydanoz",
+   "1 yumurta",
+   "Kızartmak için sıvı yağ"
+  ],
+  "adimlar": [
+   {
+    "t": "Peyniri ezip ince doğranmış maydanoz ve yumurta akıyla karıştırın."
+   },
+   {
+    "t": "Her yufkayı 8 üçgen dilime kesin."
+   },
+   {
+    "t": "Geniş kenara bir parmak kadar harç koyun, yanlarını içe katlayıp sigara gibi sarın. Ucunu yumurta sarısıyla yapıştırın."
+   },
+   {
+    "t": "Kızgın yağda her yanı altın rengi olana dek 2 ila 3 dakika kızartın.",
+    "dk": 3
+   }
+  ]
+ },
+ {
+  "ad": "Su böreği (kolay)",
+  "kat": "Hamur işleri",
+  "sure": "1 sa 15 dk",
+  "porsiyon": "8 kişilik",
+  "malzemeler": [
+   "6 yufka",
+   "300 gram beyaz peynir",
+   "1 demet maydanoz",
+   "3 yumurta",
+   "1 su bardağı süt",
+   "1/2 su bardağı sıvı yağ",
+   "2 yemek kaşığı tereyağı"
+  ],
+  "adimlar": [
+   {
+    "t": "Yumurta, süt ve sıvı yağı çırpın. Peyniri maydanozla ezin."
+   },
+   {
+    "t": "Büyük bir tencerede tuzlu suyu kaynatın, yanına bir kap soğuk su hazırlayın."
+   },
+   {
+    "t": "Tepsiyi yağlayın ve bir yufkayı kuru olarak serin."
+   },
+   {
+    "t": "Diğer yufkaları kaynar suda 30 saniye haşlayıp soğuk suya alın, süzüp tepsiye kat kat yayın. Her kata sostan sürün."
+   },
+   {
+    "t": "Ortadaki katın üzerine peynirli harcı yayın, kalan yufkaları aynı şekilde dizin."
+   },
+   {
+    "t": "Kalan sosu ve eritilmiş tereyağını üzerine dökün, 15 dakika dinlendirin.",
+    "dk": 15
+   },
+   {
+    "t": "190 derece fırında 40 dakika pişirin.",
+    "dk": 40
+   }
+  ]
+ },
+ {
+  "ad": "Patatesli gözleme",
+  "kat": "Hamur işleri",
+  "sure": "1 sa",
+  "porsiyon": "4 adet",
+  "malzemeler": [
+   "Hamur: 3 su bardağı un, 1 su bardağı ılık su, 1 çay kaşığı tuz",
+   "İç: 3 haşlanmış patates, 1 soğan, 1 tatlı kaşığı pul biber, tuz",
+   "Pişirmek için tereyağı"
+  ],
+  "adimlar": [
+   {
+    "t": "Hamur malzemelerini yumuşak bir hamur olacak şekilde yoğurun, 20 dakika dinlendirin.",
+    "dk": 20
+   },
+   {
+    "t": "Patatesleri ezin. Soğanı 5 dakika kavurup patates ve baharatlarla karıştırın.",
+    "dk": 5
+   },
+   {
+    "t": "Hamuru 4 bezeye bölün, her birini ince açın."
+   },
+   {
+    "t": "Yufkanın yarısına harç yayıp diğer yarısını kapatın, kenarları bastırın."
+   },
+   {
+    "t": "Sacda veya geniş tavada iki yüzünü 3'er dakika pişirin, üzerine tereyağı sürün.",
+    "dk": 3
+   }
+  ]
+ },
+ {
+  "ad": "Ev lahmacunu",
+  "kat": "Hamur işleri",
+  "sure": "1 sa 20 dk",
+  "porsiyon": "8 adet",
+  "malzemeler": [
+   "Hamur: 3 su bardağı un, 1 tatlı kaşığı instant maya, 1 su bardağı ılık su, 1 çay kaşığı tuz",
+   "Harç: 250 gram yağlı kıyma, 1 soğan, 1 domates, 2 sivri biber, 1 yemek kaşığı biber salçası, 1/2 demet maydanoz, 1 diş sarımsak",
+   "Tuz, karabiber, pul biber"
+  ],
+  "adimlar": [
+   {
+    "t": "Hamuru yoğurup üzerini örtün, 40 dakika mayalandırın.",
+    "dk": 40
+   },
+   {
+    "t": "Harç sebzelerini çok ince kıyın veya robottan geçirin, kıyma ve baharatlarla iyice yoğurun."
+   },
+   {
+    "t": "Hamuru 8 bezeye bölüp çok ince açın, harcı ince bir tabaka halinde kenarlarına kadar yayın."
+   },
+   {
+    "t": "Fırını en yüksek ısıya (250 derece) getirin."
+   },
+   {
+    "t": "Lahmacunları fırının alt rafında 7 dakika pişirin.",
+    "dk": 7
+   },
+   {
+    "t": "Limon, maydanoz ve soğanla sararak servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Kıymalı pide",
+  "kat": "Hamur işleri",
+  "sure": "1 sa 30 dk",
+  "porsiyon": "4 adet",
+  "malzemeler": [
+   "Hamur: 3 su bardağı un, 1 tatlı kaşığı instant maya, 1 su bardağı ılık su, 2 yemek kaşığı sıvı yağ, tuz",
+   "İç: 300 gram kıyma, 1 soğan, 1 domates, 2 sivri biber, tuz, karabiber",
+   "1 yumurta sarısı, tereyağı"
+  ],
+  "adimlar": [
+   {
+    "t": "Hamuru yoğurup 45 dakika mayalandırın.",
+    "dk": 45
+   },
+   {
+    "t": "Kıymayı soğanla 5 dakika kavurun, doğranmış domates, biber ve baharatları ekleyip 3 dakika pişirin.",
+    "dk": 5
+   },
+   {
+    "t": "Hamuru 4'e bölüp oval açın, ortasına harcı yayın, kenarlarını kıvırıp uçlarını bükün."
+   },
+   {
+    "t": "Kenarlara yumurta sarısı sürün."
+   },
+   {
+    "t": "230 derece fırında 12 dakika pişirin.",
+    "dk": 12
+   },
+   {
+    "t": "Fırından çıkınca tereyağı sürün."
+   }
+  ]
+ },
+ {
+  "ad": "Peynirli poğaça",
+  "kat": "Hamur işleri",
+  "sure": "50 dk",
+  "porsiyon": "20 adet",
+  "malzemeler": [
+   "1 su bardağı yoğurt",
+   "1 su bardağı sıvı yağ",
+   "1 paket kabartma tozu",
+   "1 tatlı kaşığı tuz",
+   "1 yumurta (sarısı üzerine)",
+   "4 su bardağı un (kontrollü)",
+   "İç: 200 gram beyaz peynir, maydanoz"
+  ],
+  "adimlar": [
+   {
+    "t": "Yoğurt, yağ, yumurta akı, tuz ve kabartma tozunu karıştırın."
+   },
+   {
+    "t": "Unu azar azar ekleyerek ele yapışmayan yumuşak bir hamur yoğurun."
+   },
+   {
+    "t": "Ceviz büyüklüğünde parçalar alıp açın, peynirli harçtan koyup kapatın."
+   },
+   {
+    "t": "Tepsiye dizip üzerlerine yumurta sarısı sürün."
+   },
+   {
+    "t": "180 derece fırında 25 dakika pişirin.",
+    "dk": 25
+   }
+  ]
+ },
+ {
+  "ad": "Pişi",
+  "kat": "Hamur işleri",
+  "sure": "1 sa 10 dk",
+  "porsiyon": "15 adet",
+  "malzemeler": [
+   "3 su bardağı un",
+   "1 tatlı kaşığı instant maya",
+   "1 tatlı kaşığı şeker",
+   "1 tatlı kaşığı tuz",
+   "1 su bardağı ılık süt",
+   "1/2 su bardağı ılık su",
+   "Kızartmak için sıvı yağ"
+  ],
+  "adimlar": [
+   {
+    "t": "Tüm malzemeleri yumuşak bir hamur olana kadar yoğurun."
+   },
+   {
+    "t": "Üzerini örtüp 45 dakika mayalandırın.",
+    "dk": 45
+   },
+   {
+    "t": "Yağlı elle ceviz büyüklüğünde parçalar alıp elinizde yassılaştırın, ortasını parmakla delin."
+   },
+   {
+    "t": "Orta ısıdaki yağda iki yüzü kızarana kadar 2 dakika kızartın.",
+    "dk": 2
+   },
+   {
+    "t": "Peynir, reçel veya balla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Menemen",
+  "kat": "Kahvaltılık",
+  "sure": "15 dk",
+  "porsiyon": "2 kişilik",
+  "malzemeler": [
+   "3 yumurta",
+   "2 orta boy domates",
+   "2 sivri biber",
+   "1 yemek kaşığı tereyağı veya zeytinyağı",
+   "Tuz, pul biber"
+  ],
+  "adimlar": [
+   {
+    "t": "Biberleri ince doğrayın, domatesleri küçük küp küp kesin."
+   },
+   {
+    "t": "Tavada yağı eritin, biberleri ekleyip 3 dakika kavurun.",
+    "dk": 3
+   },
+   {
+    "t": "Domatesleri ekleyin, suyunu çekene kadar 8 dakika pişirin.",
+    "dk": 8
+   },
+   {
+    "t": "Tuz ve pul biberi ekleyin, yumurtaları üzerine kırın."
+   },
+   {
+    "t": "Hafifçe karıştırarak 3 dakika pişirin ve hemen servis edin.",
+    "dk": 3
+   }
+  ]
+ },
+ {
+  "ad": "Çılbır",
+  "kat": "Kahvaltılık",
+  "sure": "20 dk",
+  "porsiyon": "2 kişilik",
+  "malzemeler": [
+   "4 yumurta",
+   "1,5 su bardağı süzme yoğurt",
+   "1 diş sarımsak",
+   "2 yemek kaşığı tereyağı",
+   "1 çay kaşığı pul biber",
+   "1 yemek kaşığı sirke",
+   "Tuz, dereotu"
+  ],
+  "adimlar": [
+   {
+    "t": "Yoğurdu ezilmiş sarımsak ve tuzla çırpıp oda sıcaklığına gelmesi için bekletin."
+   },
+   {
+    "t": "Geniş tencerede suyu kaynatın, sirkeyi ekleyip ateşi kısın."
+   },
+   {
+    "t": "Yumurtaları tek tek kaseye kırıp suyun içine yavaşça bırakın, 3 dakika pişirin.",
+    "dk": 3
+   },
+   {
+    "t": "Kevgirle alıp yoğurdun üzerine yerleştirin."
+   },
+   {
+    "t": "Tereyağında pul biberi kızdırıp üzerine gezdirin, dereotu serpin."
+   }
+  ]
+ },
+ {
+  "ad": "Sucuklu yumurta",
+  "kat": "Kahvaltılık",
+  "sure": "10 dk",
+  "porsiyon": "2 kişilik",
+  "malzemeler": [
+   "4 yumurta",
+   "100 gram sucuk",
+   "1 tatlı kaşığı tereyağı",
+   "Pul biber"
+  ],
+  "adimlar": [
+   {
+    "t": "Sucuğu ince halkalar halinde doğrayın."
+   },
+   {
+    "t": "Tavada tereyağını eritip sucukları 2 dakika çevirin.",
+    "dk": 2
+   },
+   {
+    "t": "Yumurtaları kırın, beyazlar pişip sarılar akışkan kalana kadar 3 dakika pişirin.",
+    "dk": 3
+   },
+   {
+    "t": "Pul biber serpip sıcak servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Kaygana",
+  "kat": "Kahvaltılık",
+  "sure": "15 dk",
+  "porsiyon": "2 kişilik",
+  "malzemeler": [
+   "3 yumurta",
+   "3 yemek kaşığı un",
+   "1/2 su bardağı süt",
+   "1/2 demet dereotu veya maydanoz",
+   "1 yemek kaşığı tereyağı",
+   "Tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Yumurta, un, süt ve tuzu pürüzsüz olana dek çırpın, ince kıyılmış yeşillikleri ekleyin."
+   },
+   {
+    "t": "Tavada tereyağını eritip karışımı dökün."
+   },
+   {
+    "t": "Kısık ateşte altı kızarana kadar 4 dakika pişirin.",
+    "dk": 4
+   },
+   {
+    "t": "Ters çevirip diğer yüzünü 2 dakika pişirin.",
+    "dk": 2
+   }
+  ]
+ },
+ {
+  "ad": "Mercimek köftesi",
+  "kat": "Meze ve salata",
+  "sure": "45 dk",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "1 su bardağı kırmızı mercimek",
+   "1,5 su bardağı ince köftelik bulgur",
+   "2,5 su bardağı su",
+   "1 soğan",
+   "1 yemek kaşığı domates salçası",
+   "1 yemek kaşığı biber salçası",
+   "1/3 su bardağı zeytinyağı",
+   "5 dal yeşil soğan, 1/2 demet maydanoz",
+   "Tuz, kimyon, pul biber, limon suyu"
+  ],
+  "adimlar": [
+   {
+    "t": "Mercimeği suyla, suyunu çekene kadar 20 dakika haşlayın.",
+    "dk": 20
+   },
+   {
+    "t": "Ocağı kapatıp bulguru ekleyin, karıştırıp kapağı kapalı 15 dakika demlendirin.",
+    "dk": 15
+   },
+   {
+    "t": "Zeytinyağında soğanı 4 dakika kavurun, salçaları ekleyip 1 dakika daha çevirin.",
+    "dk": 4
+   },
+   {
+    "t": "Kavrulmuş soğanı, baharatları ve limonu mercimekli bulgura katıp iyice yoğurun."
+   },
+   {
+    "t": "Ilıyınca yeşil soğan ve maydanozu ekleyin, avuçta sıkarak şekil verin."
+   },
+   {
+    "t": "Marul yapraklarıyla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Kısır",
+  "kat": "Meze ve salata",
+  "sure": "30 dk",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "2 su bardağı ince bulgur",
+   "1,5 su bardağı kaynar su",
+   "1 yemek kaşığı domates salçası",
+   "1 yemek kaşığı biber salçası",
+   "1/3 su bardağı zeytinyağı",
+   "2 yemek kaşığı nar ekşisi",
+   "1 limon suyu",
+   "5 dal yeşil soğan, 1 demet maydanoz, 1/2 demet nane",
+   "Tuz, pul biber, kimyon"
+  ],
+  "adimlar": [
+   {
+    "t": "Bulguru kaynar suyla ıslatıp kapağı kapalı 15 dakika bekletin.",
+    "dk": 15
+   },
+   {
+    "t": "Salçaları ve zeytinyağını ekleyip ellerinizle iyice yoğurun."
+   },
+   {
+    "t": "Nar ekşisi, limon suyu ve baharatları ekleyin."
+   },
+   {
+    "t": "İnce kıyılmış yeşillikleri katıp karıştırın, marul yapraklarıyla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Çoban salatası",
+  "kat": "Meze ve salata",
+  "sure": "10 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "3 domates",
+   "2 salatalık",
+   "2 sivri biber",
+   "1 kuru soğan",
+   "1/2 demet maydanoz",
+   "3 yemek kaşığı zeytinyağı",
+   "1 limon suyu",
+   "Tuz, sumak"
+  ],
+  "adimlar": [
+   {
+    "t": "Domates, salatalık ve biberi küçük küp doğrayın."
+   },
+   {
+    "t": "Soğanı ince doğrayıp tuz ve sumakla ovun."
+   },
+   {
+    "t": "Tüm malzemeleri maydanozla karıştırın."
+   },
+   {
+    "t": "Zeytinyağı ve limonu servisten hemen önce ekleyin."
+   }
+  ]
+ },
+ {
+  "ad": "Haydari",
+  "kat": "Meze ve salata",
+  "sure": "10 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 su bardağı süzme yoğurt",
+   "100 gram beyaz peynir",
+   "2 diş sarımsak",
+   "1 yemek kaşığı kuru nane",
+   "1/2 demet dereotu",
+   "2 yemek kaşığı zeytinyağı",
+   "Tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Peyniri çatalla ezin."
+   },
+   {
+    "t": "Yoğurt, ezilmiş sarımsak, nane, ince kıyılmış dereotu ve tuzla karıştırın."
+   },
+   {
+    "t": "Tabağa alıp üzerine zeytinyağı gezdirin. Buzdolabında 30 dakika dinlendirince lezzeti artar.",
+    "dk": 30
+   }
+  ]
+ },
+ {
+  "ad": "Acılı ezme",
+  "kat": "Meze ve salata",
+  "sure": "15 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 domates (kabuğu soyulmuş)",
+   "2 sivri biber, 1 acı biber",
+   "1 küçük soğan",
+   "1/2 demet maydanoz",
+   "1 yemek kaşığı biber salçası",
+   "2 yemek kaşığı nar ekşisi",
+   "3 yemek kaşığı zeytinyağı",
+   "Tuz, pul biber, sumak"
+  ],
+  "adimlar": [
+   {
+    "t": "Domates, biber, soğan ve maydanozu bıçakla çok ince kıyın."
+   },
+   {
+    "t": "Salça, nar ekşisi, zeytinyağı ve baharatları ekleyin."
+   },
+   {
+    "t": "Bıçakla birkaç kez daha kıyarak karıştırın. Soğuk servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Cacık",
+  "kat": "Meze ve salata",
+  "sure": "10 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "2 su bardağı yoğurt",
+   "2 salatalık",
+   "1 diş sarımsak",
+   "1 su bardağı soğuk su",
+   "1 tatlı kaşığı kuru nane",
+   "1 yemek kaşığı zeytinyağı",
+   "Tuz"
+  ],
+  "adimlar": [
+   {
+    "t": "Salatalıkları küçük doğrayın veya rendeleyin."
+   },
+   {
+    "t": "Yoğurdu suyla çırpıp ezilmiş sarımsak ve tuzu ekleyin."
+   },
+   {
+    "t": "Salatalığı ve naneyi katın, üzerine zeytinyağı gezdirin. Buz gibi servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Patlıcan salatası",
+  "kat": "Meze ve salata",
+  "sure": "30 dk",
+  "porsiyon": "4 kişilik",
+  "malzemeler": [
+   "3 patlıcan",
+   "2 sivri biber",
+   "1 domates",
+   "2 diş sarımsak",
+   "3 yemek kaşığı zeytinyağı",
+   "1 yemek kaşığı sirke veya limon",
+   "Tuz, maydanoz"
+  ],
+  "adimlar": [
+   {
+    "t": "Patlıcanları ve biberleri ocakta veya fırında kabukları kararıp içleri yumuşayana dek 20 dakika közleyin.",
+    "dk": 20
+   },
+   {
+    "t": "Kabuklarını soyup bıçakla doğrayın."
+   },
+   {
+    "t": "Domatesi küp doğrayın, sarımsağı ezin."
+   },
+   {
+    "t": "Tümünü zeytinyağı, sirke, tuz ve maydanozla karıştırın."
+   }
+  ]
+ },
+ {
+  "ad": "Fırın sütlaç",
+  "kat": "Tatlılar",
+  "sure": "1 sa (+ soğutma)",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "1 litre süt",
+   "1/2 su bardağı pirinç",
+   "1 su bardağı şeker",
+   "2 yemek kaşığı pirinç unu",
+   "1/2 su bardağı su",
+   "1 paket vanilin",
+   "Tarçın"
+  ],
+  "adimlar": [
+   {
+    "t": "Pirinci 1,5 su bardağı suyla, suyunu çekene kadar 10 dakika haşlayın.",
+    "dk": 10
+   },
+   {
+    "t": "Sütü ekleyin, kaynayınca kısık ateşte 15 dakika pişirin.",
+    "dk": 15
+   },
+   {
+    "t": "Pirinç ununu yarım su bardağı suyla açıp karıştırarak ekleyin. Şekeri ilave edip 10 dakika daha pişirin.",
+    "dk": 10
+   },
+   {
+    "t": "Vanilini ekleyip fırına dayanıklı kaselere paylaştırın."
+   },
+   {
+    "t": "Kaseleri içinde su olan tepsiye dizin, fırının üst ızgarasında üzeri kızarana kadar 15 dakika tutun.",
+    "dk": 15
+   },
+   {
+    "t": "Soğutup buzdolabında dinlendirin, tarçınla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "İrmik helvası",
+  "kat": "Tatlılar",
+  "sure": "40 dk",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "2 su bardağı irmik",
+   "125 gram tereyağı",
+   "3 yemek kaşığı dolmalık fıstık veya çam fıstığı",
+   "2 su bardağı süt",
+   "1 su bardağı su",
+   "1,5 su bardağı şeker"
+  ],
+  "adimlar": [
+   {
+    "t": "Süt, su ve şekeri ayrı bir tencerede şeker eriyene dek ısıtın."
+   },
+   {
+    "t": "Tereyağını eritip irmik ve fıstığı ekleyin."
+   },
+   {
+    "t": "Kısık ateşte, sürekli karıştırarak irmik pembeleşip kokusu çıkana kadar 20 dakika kavurun.",
+    "dk": 20
+   },
+   {
+    "t": "Sıcak şerbeti dikkatle ve karıştırarak ekleyin; buhar yakmasın."
+   },
+   {
+    "t": "Kapağı kapatıp ocağı kapatın, 15 dakika demlendirin.",
+    "dk": 15
+   },
+   {
+    "t": "Karıştırıp kaşıkla şekil vererek servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Revani",
+  "kat": "Tatlılar",
+  "sure": "1 sa (+ dinlenme)",
+  "porsiyon": "12 dilim",
+  "malzemeler": [
+   "4 yumurta",
+   "1 su bardağı şeker",
+   "1 su bardağı yoğurt",
+   "1/2 su bardağı sıvı yağ",
+   "1 su bardağı irmik",
+   "1 su bardağı un",
+   "1 paket kabartma tozu",
+   "Şerbet: 3 su bardağı şeker, 3,5 su bardağı su, birkaç damla limon"
+  ],
+  "adimlar": [
+   {
+    "t": "Şerbet için şeker ve suyu kaynatın, 10 dakika pişirip limonu ekleyin ve soğumaya bırakın.",
+    "dk": 10
+   },
+   {
+    "t": "Yumurta ve şekeri köpük köpük olana kadar çırpın."
+   },
+   {
+    "t": "Yoğurt ve yağı ekleyin, ardından irmik, un ve kabartma tozunu katıp karıştırın."
+   },
+   {
+    "t": "Yağlanmış tepsiye dökün, 180 derece fırında 30 dakika pişirin.",
+    "dk": 30
+   },
+   {
+    "t": "Sıcak revaniyi dilimleyip soğuk şerbeti üzerine dökün."
+   },
+   {
+    "t": "Şerbetini çekmesi için 1 saat bekletin.",
+    "dk": 60
+   }
+  ]
+ },
+ {
+  "ad": "Şekerpare",
+  "kat": "Tatlılar",
+  "sure": "1 sa (+ dinlenme)",
+  "porsiyon": "24 adet",
+  "malzemeler": [
+   "125 gram tereyağı (oda sıcaklığında)",
+   "1 su bardağı pudra şekeri",
+   "1 yumurta",
+   "1/2 su bardağı irmik",
+   "2,5 su bardağı un",
+   "1 paket kabartma tozu",
+   "1 paket vanilin",
+   "Üzeri için fındık",
+   "Şerbet: 2,5 su bardağı şeker, 2,5 su bardağı su, birkaç damla limon"
+  ],
+  "adimlar": [
+   {
+    "t": "Şerbeti kaynatıp 10 dakika pişirin, limonu ekleyip soğutun.",
+    "dk": 10
+   },
+   {
+    "t": "Tereyağı, pudra şekeri ve yumurtayı krema kıvamına gelene dek çırpın."
+   },
+   {
+    "t": "İrmik, vanilin, kabartma tozu ve unu ekleyip ele yapışmayan bir hamur yoğurun."
+   },
+   {
+    "t": "Ceviz büyüklüğünde yuvarlayıp tepsiye dizin, ortalarına fındık bastırın."
+   },
+   {
+    "t": "180 derece fırında altları kızarana kadar 25 dakika pişirin.",
+    "dk": 25
+   },
+   {
+    "t": "Sıcak şekerparelerin üzerine soğuk şerbeti dökün, 1 saat bekletin.",
+    "dk": 60
+   }
+  ]
+ },
+ {
+  "ad": "Kabak tatlısı",
+  "kat": "Tatlılar",
+  "sure": "1 sa 20 dk (+ bekletme)",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "1 kilo bal kabağı",
+   "1,5 su bardağı şeker",
+   "Üzeri için ceviz içi ve tahin (isteğe bağlı)"
+  ],
+  "adimlar": [
+   {
+    "t": "Kabağı soyup iri dilimler halinde kesin, tencereye dizin."
+   },
+   {
+    "t": "Şekeri üzerine serpip kabağın suyunu salması için 3 saat ya da bir gece bekletin."
+   },
+   {
+    "t": "Hiç su eklemeden kapağı kapalı, kısık ateşte 1 saat pişirin.",
+    "dk": 60
+   },
+   {
+    "t": "Soğuttuktan sonra ceviz ve isteğe göre tahinle servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Muhallebi",
+  "kat": "Tatlılar",
+  "sure": "25 dk (+ soğutma)",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "1 litre süt",
+   "1 su bardağı şeker",
+   "3 yemek kaşığı pirinç unu",
+   "2 yemek kaşığı buğday nişastası",
+   "1 yemek kaşığı tereyağı",
+   "1 paket vanilin",
+   "Üzeri için tarçın veya Antep fıstığı"
+  ],
+  "adimlar": [
+   {
+    "t": "Sütün bir bardağını ayırın. Kalanını şekerle tencereye alın."
+   },
+   {
+    "t": "Ayırdığınız sütte pirinç unu ve nişastayı topaksız açıp tencereye ekleyin."
+   },
+   {
+    "t": "Orta ateşte sürekli karıştırarak kaynayıp koyulaşana kadar 15 dakika pişirin.",
+    "dk": 15
+   },
+   {
+    "t": "Ocaktan alıp tereyağı ve vanilini ekleyin, 2 dakika çırpın.",
+    "dk": 2
+   },
+   {
+    "t": "Kaselere paylaştırın, soğuyunca buzdolabında en az 2 saat bekletin."
+   },
+   {
+    "t": "Tarçın veya fıstıkla servis edin."
+   }
+  ]
+ },
+ {
+  "ad": "Supangle",
+  "kat": "Tatlılar",
+  "sure": "25 dk (+ soğutma)",
+  "porsiyon": "6 kişilik",
+  "malzemeler": [
+   "1 litre süt",
+   "1 su bardağı şeker",
+   "3 yemek kaşığı un",
+   "2 yemek kaşığı nişasta",
+   "3 yemek kaşığı kakao",
+   "1 yumurta sarısı",
+   "50 gram bitter çikolata",
+   "1 yemek kaşığı tereyağı",
+   "1 paket vanilin"
+  ],
+  "adimlar": [
+   {
+    "t": "Süt, şeker, un, nişasta, kakao ve yumurta sarısını tencerede soğukken çırpın."
+   },
+   {
+    "t": "Orta ateşte sürekli karıştırarak koyulaşana kadar 15 dakika pişirin.",
+    "dk": 15
+   },
+   {
+    "t": "Ocaktan alıp çikolata, tereyağı ve vanilini ekleyip eriyene dek karıştırın."
+   },
+   {
+    "t": "Kaselere paylaştırıp soğutun, buzdolabında en az 2 saat dinlendirin."
+   }
+  ]
+ },
+ {
+  "ad": "Ev baklavası (hazır yufkayla)",
+  "kat": "Tatlılar",
+  "sure": "1 sa 30 dk (+ dinlenme)",
+  "porsiyon": "24 dilim",
+  "malzemeler": [
+   "2 paket baklavalık yufka (yaklaşık 40 yaprak)",
+   "250 gram tereyağı",
+   "300 gram iri çekilmiş ceviz veya Antep fıstığı",
+   "Şerbet: 3 su bardağı şeker, 2,5 su bardağı su, yarım limon suyu"
+  ],
+  "adimlar": [
+   {
+    "t": "Şerbeti kaynatıp 15 dakika pişirin, limonu ekleyip tamamen soğutun.",
+    "dk": 15
+   },
+   {
+    "t": "Tereyağını eritin. Tepsiyi yağlayın."
+   },
+   {
+    "t": "Yufkaların yarısını teker teker, aralarına fırçayla tereyağı sürerek tepsiye serin."
+   },
+   {
+    "t": "Cevizi yayın, kalan yufkaları aynı şekilde yağlayarak üzerine dizin."
+   },
+   {
+    "t": "Keskin bıçakla baklava dilimlerine kesin, kalan tereyağını üzerine dökün."
+   },
+   {
+    "t": "170 derece fırında üzeri altın rengi olana kadar 50 dakika pişirin.",
+    "dk": 50
+   },
+   {
+    "t": "Sıcak baklavaya soğuk şerbeti dökün, en az 4 saat dinlendirin."
+   }
+  ]
+ },
+ {
+  "ad": "Kazandibi (kolay)",
+  "kat": "Tatlılar",
+  "sure": "40 dk (+ soğutma)",
+  "porsiyon": "8 kişilik",
+  "malzemeler": [
+   "1 litre süt",
+   "1 su bardağı şeker",
+   "4 yemek kaşığı pirinç unu",
+   "2 yemek kaşığı buğday nişastası",
+   "1 paket vanilin",
+   "Tabanı için 2 yemek kaşığı pudra şekeri, 1 tatlı kaşığı tereyağı"
+  ],
+  "adimlar": [
+   {
+    "t": "Süt, şeker, pirinç unu ve nişastayı soğukken çırpın."
+   },
+   {
+    "t": "Orta ateşte sürekli karıştırarak koyulaşana kadar 15 dakika pişirin, vanilini ekleyin.",
+    "dk": 15
+   },
+   {
+    "t": "Teflon bir tepsiyi tereyağıyla yağlayıp pudra şekeri serpin."
+   },
+   {
+    "t": "Tepsiyi ocakta, şeker karamelize olup koyulaşana dek çevirerek 3 dakika ısıtın.",
+    "dk": 3
+   },
+   {
+    "t": "Muhallebiyi tepsiye dökün, tabanını 5 dakika daha yakın.",
+    "dk": 5
+   },
+   {
+    "t": "Soğuyunca buzdolabında 3 saat bekletin, rulo yaparak kesip servis edin."
+   }
+  ]
+ }
 ]

@@ -252,6 +252,97 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
 .act .frow:nth-child(4),.act .prow:nth-child(4){animation-delay:.24s}
 .act .frow:nth-child(5){animation-delay:.32s}
 .act .frow:nth-child(6){animation-delay:.4s}
+
+/* ===== Rev03: saatler / gökyüzü penceresi ===== */
+.ccol{padding:1vmin 2.4vmin 2vmin}
+.sky{position:relative;height:0;padding-top:56.6%;margin:2vmin 0 2.6vmin;border-radius:18px;overflow:hidden;box-shadow:0 2vmin 5vmin rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07)}
+.sky svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.sky svg text{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;font-weight:400;fill:rgba(255,255,255,.88)}
+.sky svg text.tlb{font-size:6.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;fill:rgba(255,255,255,.45)}
+.sky .stars{transition:opacity 2s}
+.ph{margin:-.6vmin 0 1.6vmin}
+.ph .pn{font-size:3.4vmin;font-weight:200;line-height:1.1;color:var(--ink)}
+.ph .ps{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-top:.6vmin}
+.ctime .cc{opacity:.45}
+.csun{margin-top:10px}
+.csun span{display:block;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.cweather{display:flex;align-items:center;justify-content:center}
+.cweather .wic{margin-right:8px}
+
+/* ===== Rev03: hava ===== */
+#pg2{transition:background 1.2s}
+.cic svg{display:block;overflow:visible}
+.whero{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:1vmin}
+.wh1{flex:1 1 430px;display:flex;align-items:center;margin-bottom:2vmin}
+.wh1 .cic{margin-right:2.2vmin;-webkit-filter:drop-shadow(0 1.5vmin 3vmin rgba(0,0,0,.35));filter:drop-shadow(0 1.5vmin 3vmin rgba(0,0,0,.35))}
+.wh2 .tmp{font-size:18vmin;font-weight:100;line-height:.88;letter-spacing:-.03em}
+.wh2 .tmp span{font-size:.45em;vertical-align:top;color:var(--acc);margin-left:.4vmin}
+.wh2 .txt{font-size:3.6vmin;font-weight:200;margin:1vmin 0 1.6vmin}
+.hilo span{display:inline-block;margin-right:2.4vmin;font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--mute)}
+.tiles2{flex:1 1 400px;display:flex;flex-wrap:wrap;margin:-5px}
+.t2{position:relative;flex:1 1 40%;margin:5px;padding:13px 15px 12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-radius:16px;min-height:92px}
+.t2.wide{flex-basis:92%;min-height:0;display:flex;flex-wrap:wrap;align-items:center}
+.t2.wide b{flex:0 0 100%}
+.t2 b{display:block;font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.t2 .v{font-size:30px;font-weight:200;margin-top:5px;line-height:1.1}
+.t2 .v small{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--mute)}
+.t2 .sub{font-size:12px;color:var(--mute);margin-top:7px;letter-spacing:.04em}
+.t2 .bar{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:11px}
+.t2 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.t2 .bar.uv{background:linear-gradient(90deg,#5fbf6a,#e6d34a 30%,#f0a03a 55%,#e2533a 75%,#9b4ac4)}
+.t2 .bar.uv i{width:4px;top:-4px;bottom:-4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6)}
+.wdir{position:absolute;right:13px;top:12px;display:flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute)}
+.wdir svg{margin-right:6px}
+.sunl{flex:1 1 45%;display:flex;flex-wrap:wrap;margin-top:6px}
+.sunl div{flex:1 1 33%;font-size:18px;font-weight:200;white-space:nowrap}
+.sunl small{display:block;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.sunarc{flex:0 0 38%;display:block;height:64px;margin-top:4px}
+.hourly{position:relative;padding-top:86px;margin:0 -1vmin}
+.hcols{position:absolute;left:0;right:0;top:0;height:86px}
+.hc{position:absolute;top:0;width:64px;margin-left:-32px;text-align:center}
+.hc .hh{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--mute);margin-bottom:4px}
+.hc .cic{display:block;width:34px;margin:0 auto}
+.hc .hp{font-size:11px;font-weight:500;color:#8cc2ff;height:14px;margin-top:2px}
+.hchart{display:block;width:100%;height:130px;overflow:visible}
+.hchart text{fill:var(--ink);font-size:16px;font-weight:300}
+.days .frow{padding:9px 0}
+.days .frow .fd{flex:0 0 118px;font-size:13px;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--ink)}
+.days .frow .fd small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.days .frow .fi{flex:0 0 52px}
+.days .frow .ft{flex:0 0 170px;font-size:14px;color:var(--mute)}
+.days .frow .fr{flex:0 0 58px;text-align:left;color:#8cc2ff;font-size:13px}
+.days .frow .frng{height:6px;border-radius:3px;background:rgba(255,255,255,.08)}
+.days .frow .frng i{height:6px;border-radius:3px}
+.drop{display:inline-block;width:7px;height:7px;margin-right:5px;background:#8cc2ff;border-radius:0 50% 50% 50%;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.note.src{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:18px}
+@media (max-width:820px){.days .frow .ft{display:none}}
+
+/* ===== Rev03: mutfak ===== */
+#tCol{flex:1 1 250px;max-width:330px}
+.kchips{display:flex;flex-wrap:wrap;margin:0 0 6px}
+.kc{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:8px 14px;margin:0 8px 8px 0;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--mute)}
+.kc i{font-style:normal;margin-left:7px;opacity:.55;font-size:11px}
+.kc.on{background:var(--acc);border-color:var(--acc);color:#17120a}
+.kc.on i{opacity:.7}
+.btn.rnd{margin:6px 0 14px}
+.rgrid{display:flex;flex-wrap:wrap;margin:0 -5px}
+.rcard{flex:1 1 210px;margin:5px;padding:14px 16px 13px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);transition:background .2s}
+.rcard:active{background:rgba(217,181,122,.16)}
+.rcard .rk{font-size:9.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);opacity:.85}
+.rcard .rn{font-size:21px;font-weight:300;margin:6px 0 5px;line-height:1.2}
+.rcard .rm{font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.rk2{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-top:18px}
+.act .rcard{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+
+/* ===== Rev03: izle ===== */
+.tvpage{background:radial-gradient(90% 80% at 50% 40%,#1c1f26 0%,#050608 75%)!important}
+.tvwrap{position:absolute;left:0;right:0;top:62px;bottom:62px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tvtile{width:34vmin;height:34vmin;border-radius:7.6vmin;padding:0;background:linear-gradient(160deg,#34353b 0%,#141417 55%,#08080a 100%);border:1px solid rgba(255,255,255,.12);box-shadow:0 4vmin 9vmin rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .18s}
+.tvtile:active{-webkit-transform:scale(.94);transform:scale(.94)}
+.tvtile svg{display:block}
+.tvn{display:block;font-size:4.4vmin;font-weight:500;letter-spacing:-.01em;color:#fff;margin-top:1.8vmin}
+.tvnote{margin-top:4.5vmin;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+.act .tvtile{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 </style>
 </head>
 <body>
@@ -282,7 +373,7 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
 
     <section class="page dark" id="pg2"><canvas id="wfx"></canvas><div class="scroll">
       <div class="ctabs" id="wTabs"></div>
-      <div class="wlayout"><div class="wleft" id="wMain"></div><div class="wright" id="wDays"></div></div>
+      <div id="wMain"></div>
     </div></section>
 
     <section class="page dark" id="pg3"><div class="scroll"><div class="cols">
@@ -296,27 +387,19 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
         <div class="sec"><span class="lbl">Tarifler</span></div>
         <div id="rList"></div>
         <div id="rView" style="display:none"></div>
-        <div class="note">Sesli sohbet için telefondaki Claude uygulamasını kullanın. Yeni tarifleri tarifler.json dosyasına ekleyebilirsiniz.</div>
+        <div class="note">Adımlar sesli okunur. Süresi olan adımlarda sayaç düğmesi çıkar.</div>
       </div>
     </div></div></section>
 
-    <section class="page dark" id="pg4"><div class="scroll">
-      <div class="sec"><span class="lbl">Ortam sesleri · internet gerekmez</span></div>
-      <div class="tiles" id="ambBtns"></div>
-      <div class="sec"><span class="lbl">Kendi müziklerim</span></div>
-      <div class="list" id="songs"></div>
-      <div class="row" id="songCtl" style="display:none"><button class="btn" id="sPrev">Önceki</button><button class="btn" id="sNext">Sonraki</button><button class="btn" id="sShuf">Karışık</button></div>
-      <div class="sec"><span class="lbl">Radyo</span></div>
-      <div class="list" id="radios"></div>
-      <div class="addr"><input id="rdName" placeholder="Radyo adı"><input id="rdUrl" placeholder="Yayın adresi (http://...)"><button id="rdAdd" class="btn" style="margin:0">Ekle</button></div>
-      <div class="note">Radyo adresi doğrudan ses akışı (mp3/aac) olmalıdır. ayarlar.json içindeki "radyolar" listesine de yazılabilir.</div>
-    </div></section>
-
-    <section class="page dark" id="pg5"><div class="scroll">
-      <div class="sec"><span class="lbl">İzleme platformları</span></div>
-      <div id="platCards"></div>
-      <div class="note">Bu sayfa yalnızca kısayol verir. Giriş ve izleme platformların kendi uygulamasında yapılır. Eski iOS sürümleri güncel yayın uygulamalarını desteklemeyebilir.</div>
-    </div></section>
+    <section class="page dark tvpage" id="pg4">
+      <div class="tvwrap">
+        <button class="tvtile" id="tvBtn" aria-label="Apple TV uygulamasını aç">
+          <svg viewBox="0 0 64 64" width="38%" height="38%"><rect x="6" y="12" width="52" height="34" rx="6" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M27 22.5v13l11-6.5z" fill="#fff"/><path d="M22 54h20" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <span class="tvn">Apple TV</span>
+        </button>
+        <div class="tvnote">Dokunun, TV uygulaması açılsın</div>
+      </div>
+    </section>
   </div>
 
   <div id="nightDim"></div>
@@ -524,20 +607,16 @@ function dateText(p){var wd=new Date(p.y,p.mo-1,p.d).getDay();return WD[wd]+' '+
 var WMO={0:'Açık',1:'Çoğunlukla açık',2:'Parçalı bulutlu',3:'Kapalı',45:'Sisli',48:'Kırağılı sis',51:'Hafif çise',53:'Çise',55:'Yoğun çise',56:'Dondurucu çise',57:'Dondurucu çise',61:'Hafif yağmur',63:'Yağmurlu',65:'Şiddetli yağmur',66:'Dondurucu yağmur',67:'Dondurucu yağmur',71:'Hafif kar',73:'Karlı',75:'Yoğun kar',77:'Kar taneleri',80:'Hafif sağanak',81:'Sağanak',82:'Şiddetli sağanak',85:'Kar sağanağı',86:'Yoğun kar sağanağı',95:'Gök gürültülü fırtına',96:'Dolulu fırtına',99:'Şiddetli dolulu fırtına'};
 function wtxt(code){return WMO[code]||'—'}
 var WX={};
-function wxDirect(c){
-  return fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=6')
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
-}
 function fetchWeather(c){
   return wxDirect(c).then(function(d){
     if(!d||!d.current)throw new Error('veri yok');
     WX[c.id]={t:Date.now(),d:d};
-    try{localStorage.setItem('cerceve.wx.'+c.id,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
+    try{localStorage.setItem('cerceve.wx3.'+c.id,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
     return d});
 }
 function loadSavedWeather(){
   CITIES.forEach(function(c){
-    try{var s=JSON.parse(localStorage.getItem('cerceve.wx.'+c.id)||'null');if(s&&s.d&&Date.now()-s.t<12*3600*1000)WX[c.id]={t:s.t,d:s.d}}catch(e){}
+    try{var s=JSON.parse(localStorage.getItem('cerceve.wx3.'+c.id)||'null');if(s&&s.d&&Date.now()-s.t<12*3600*1000)WX[c.id]={t:s.t,d:s.d}}catch(e){}
   });
 }
 function refreshWeather(){
@@ -549,34 +628,208 @@ function renderChip(){
   var c=cityById[S.cities[0]],w=WX[c.id],box=$('#wChip');
   if(!w){box.innerHTML='';return}
   var d=w.d,cur=d.current;
-  box.innerHTML='<div class="wl">'+esc(c.ad)+'</div><div class="wrow">'+wicon(cur.weather_code,cur.is_day,Math.round(window.innerHeight*.075))+'<span class="wt">'+Math.round(cur.temperature_2m)+'°</span></div><div class="wd">'+wtxt(cur.weather_code)+' · '+Math.round(d.daily.temperature_2m_min[0])+'° / '+Math.round(d.daily.temperature_2m_max[0])+'°</div>';
+  box.innerHTML='<div class="wl">'+esc(c.ad)+'</div><div class="wrow">'+cicon(cur.weather_code,cur.is_day,Math.round(window.innerHeight*.085),false)+'<span class="wt">'+Math.round(cur.temperature_2m)+'°</span></div><div class="wd">'+wtxt(cur.weather_code)+' · '+Math.round(d.daily.temperature_2m_min[0])+'° / '+Math.round(d.daily.temperature_2m_max[0])+'°</div>';
 }
 var wSel=0;
+/* ================= renkli hava ikonları (Rev03) ================= */
+var CIC=0;
+function cicKind(code,isDay){
+  if(code===0||code===1)return isDay===0?'moon':'sun';
+  if(code===2)return isDay===0?'partn':'part';
+  if(code===3)return 'cloud';
+  if(code===45||code===48)return 'fog';
+  if((code>=51&&code<=67)||(code>=80&&code<=82))return 'rain';
+  if((code>=71&&code<=77)||code===85||code===86)return 'snow';
+  if(code>=95)return 'storm';
+  return 'cloud';
+}
+function cicon(code,isDay,sz,anim){
+  var k=cicKind(code,isDay),u='c'+(++CIC),s='';
+  function an(attr,vals,dur,extra){return anim?'<animate attributeName="'+attr+'" values="'+vals+'" dur="'+dur+'" repeatCount="indefinite"'+(extra||'')+'/>':''}
+  function rot(dur){return anim?'<animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="'+dur+'" repeatCount="indefinite"/>':''}
+  var defs='<defs><radialGradient id="'+u+'s" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffcf5e"/><stop offset="1" stop-color="#f6a23a"/></radialGradient>'+
+   '<linearGradient id="'+u+'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fb"/><stop offset="1" stop-color="#c4ccd8"/></linearGradient>'+
+   '<linearGradient id="'+u+'d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa4b4"/><stop offset="1" stop-color="#5d6676"/></linearGradient>'+
+   '<radialGradient id="'+u+'g"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>';
+  var cloudP='M20 46h26a10 10 0 0 0 1.5-19.9A14 14 0 0 0 20.6 28 9 9 0 0 0 20 46z';
+  function cloud(fill,dx,dy,sc){return '<g transform="translate('+(dx||0)+','+(dy||0)+') scale('+(sc||1)+')"><g>'+(anim?'<animateTransform attributeName="transform" type="translate" values="0 0;1.8 0;0 0" dur="7s" repeatCount="indefinite"/>':'')+'<path d="'+cloudP+'" fill="'+fill+'"/></g></g>'}
+  function sunG(cx,cy,r){
+    var rays='';for(var i=0;i<8;i++)rays+='<line x1="0" y1="'+(-r-4)+'" x2="0" y2="'+(-r-9)+'" transform="rotate('+(i*45)+')"/>';
+    return '<g transform="translate('+cx+','+cy+')"><circle r="'+(r*2.2)+'" fill="url(#'+u+'g)">'+an('r',(r*2)+';'+(r*2.5)+';'+(r*2),'4s')+'</circle><g stroke="#ffc85a" stroke-width="2.4" stroke-linecap="round">'+rays+rot('30s')+'</g><circle r="'+r+'" fill="url(#'+u+'s)"/></g>';
+  }
+  function moonG(cx,cy,r){return '<g transform="translate('+cx+','+cy+')"><circle r="'+(r*1.9)+'" fill="#dfe6f5" opacity=".12"/><path d="M'+(r*.35)+' '+(-r)+'A'+r+' '+r+' 0 1 0 '+r+' '+(r*.42)+'A'+(r*.82)+' '+(r*.82)+' 0 0 1 '+(r*.35)+' '+(-r)+'Z" fill="#eef1f8"/></g>'}
+  function star(x,y,d){return '<circle cx="'+x+'" cy="'+y+'" r="1.3" fill="#fff">'+an('opacity','.2;1;.2','3s',' begin="'+d+'s"')+'</circle>'}
+  if(k==='sun')s=sunG(32,32,11);
+  else if(k==='moon')s=moonG(30,33,13)+star(48,16,0)+star(52,30,1.2)+star(42,9,.6);
+  else if(k==='part')s=sunG(24,24,8)+cloud('url(#'+u+'c)',6,6,.92);
+  else if(k==='partn')s=moonG(24,24,9)+cloud('url(#'+u+'c)',6,6,.92);
+  else if(k==='cloud')s=cloud('url(#'+u+'d)',-7,-6,.8)+cloud('url(#'+u+'c)',2,2,1);
+  else if(k==='fog'){for(var i=0;i<4;i++)s+='<rect x="'+(8+(i%2)*5)+'" y="'+(18+i*9)+'" width="'+(44-(i%2)*8)+'" height="3.2" rx="1.6" fill="#cfd6e0" opacity="'+(.9-i*.15)+'">'+an('x',(8+(i%2)*5)+';'+(12+(i%2)*5)+';'+(8+(i%2)*5),(5+i)+'s')+'</rect>'}
+  else{
+    var dark=k==='storm';
+    s=cloud('url(#'+u+(dark?'d':'c')+')',0,-6,1);
+    if(k==='rain'){[[22,44,0],[32,46,.35],[42,44,.7]].forEach(function(q){s+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+(q[0]-2)+'" y2="'+(q[1]+6)+'" stroke="#6fb4ff" stroke-width="2.4" stroke-linecap="round">'+an('opacity','0;1;0','1.1s',' begin="'+q[2]+'s"')+(anim?'<animateTransform attributeName="transform" type="translate" values="0 -3;-1 4" dur="1.1s" begin="'+q[2]+'s" repeatCount="indefinite"/>':'')+'</line>'})}
+    if(k==='snow'){[[22,46,0],[32,50,.6],[42,46,1.2]].forEach(function(q){s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.2" fill="#fff">'+an('opacity','0;1;0','2s',' begin="'+q[2]+'s"')+(anim?'<animateTransform attributeName="transform" type="translate" values="0 -4;1 5" dur="2s" begin="'+q[2]+'s" repeatCount="indefinite"/>':'')+'</circle>'})}
+    if(k==='storm'){s+='<path d="M33 38l-7 11h6l-4 10 11-14h-6l4-7z" fill="#ffd54a">'+an('opacity','1;1;.15;1;.3;1','2.6s')+'</path>'}
+  }
+  return '<span class="wic cic"><svg viewBox="0 0 64 64" width="'+sz+'" height="'+sz+'">'+defs+s+'</svg></span>';
+}
+
+/* ================= hava sayfası (Rev03) ================= */
+function wxDirect(c){
+  return fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+
+   '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure,cloud_cover,is_day'+
+   '&hourly=temperature_2m,weather_code,precipitation_probability,is_day'+
+   '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max,wind_speed_10m_max'+
+   '&timezone=auto&forecast_days=7')
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+}
+var WBG={gunes:['#2a4766','#0c1622','#f2b35a'],parcali:['#283d55','#0b131d','#e6b26a'],gece:['#101934','#04060c','#8ea6d8'],bulut:['#252d38','#0a0d12','#b7c2d2'],
+  cise:['#1f2a37','#090c11','#7fb2e6'],yagmur:['#1a2533','#070a0f','#6fa8e0'],saganak:['#151e2a','#05070b','#5f97d6'],kar:['#2c3846','#0e1319','#e4ecf6'],
+  sis:['#2c3034','#0f1113','#c9cfd5'],firtina:['#191a2c','#050509','#ffd54a']};
+function tcol(t){
+  var S2=[[-10,[120,160,255]],[0,[110,190,240]],[10,[120,214,190]],[18,[236,214,120]],[26,[244,170,90]],[34,[236,110,80]],[42,[200,70,90]]];
+  if(t<=S2[0][0])return 'rgb('+S2[0][1]+')';
+  for(var i=1;i<S2.length;i++){if(t<=S2[i][0]){var a=S2[i-1],b=S2[i],f=(t-a[0])/(b[0]-a[0]);return 'rgb('+[0,1,2].map(function(j){return Math.round(a[1][j]+(b[1][j]-a[1][j])*f)}).join(',')+')'}}
+  return 'rgb('+S2[S2.length-1][1]+')';
+}
+var DIRS=['K','KKD','KD','DKD','D','DGD','GD','GGD','G','GGB','GB','BGB','B','BKB','KB','KKB'];
+function uvTxt(u){return u<3?'Düşük':u<6?'Orta':u<8?'Yüksek':u<11?'Çok yüksek':'Aşırı'}
+function smooth(pts){
+  var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+  for(var i=0;i<pts.length-1;i++){
+    var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+  }
+  return d;
+}
+function hourlyHTML(d){
+  var h=d.hourly;if(!h||!h.time)return '';
+  var key=String(d.current.time||'').substring(0,13),st=0;
+  for(var i=0;i<h.time.length;i++){if(String(h.time[i]).substring(0,13)===key){st=i;break}}
+  var N=Math.min(25,h.time.length-st);if(N<6)return '';
+  var T=[],mn=99,mx=-99;for(i=0;i<N;i++){var t=h.temperature_2m[st+i];T.push(t);mn=Math.min(mn,t);mx=Math.max(mx,t)}
+  var W2=1000,H2=150,top=34,bot=108,sp=Math.max(4,mx-mn),pts=T.map(function(t,j){return [(j+.5)/N*W2,bot-(t-mn)/sp*(bot-top)]});
+  var line=smooth(pts),area=line+'L'+pts[N-1][0].toFixed(1)+' '+H2+'L'+pts[0][0].toFixed(1)+' '+H2+'Z';
+  var stops='';for(i=0;i<N;i+=4)stops+='<stop offset="'+(i/(N-1)).toFixed(3)+'" stop-color="'+tcol(T[i])+'"/>';
+  stops+='<stop offset="1" stop-color="'+tcol(T[N-1])+'"/>';
+  var bars='',lbl='',cols='';
+  for(i=0;i<N;i++){
+    var pp=h.precipitation_probability?h.precipitation_probability[st+i]||0:0;
+    if(pp>0)bars+='<rect x="'+((i+.5)/N*W2-11).toFixed(1)+'" y="'+(H2-pp/100*34).toFixed(1)+'" width="22" height="'+(pp/100*34).toFixed(1)+'" rx="2" fill="#6fb4ff" opacity=".35"/>';
+    if(i%3===0){
+      lbl+='<circle cx="'+pts[i][0].toFixed(1)+'" cy="'+pts[i][1].toFixed(1)+'" r="3.4" fill="#0b0f14" stroke="'+tcol(T[i])+'" stroke-width="2"/><text x="'+pts[i][0].toFixed(1)+'" y="'+(pts[i][1]-12).toFixed(1)+'" text-anchor="middle">'+Math.round(T[i])+'°</text>';
+      var hh=String(h.time[st+i]).substring(11,13);
+      cols+='<div class="hc" style="left:'+((i+.5)/N*100).toFixed(2)+'%"><div class="hh">'+(i===0?'Şimdi':hh+':00')+'</div>'+cicon(h.weather_code[st+i],h.is_day?h.is_day[st+i]:1,34,false)+'<div class="hp">'+(pp>=10?'%'+pp:'&nbsp;')+'</div></div>';
+    }
+  }
+  return '<div class="sec"><span class="lbl">Önümüzdeki 24 saat</span></div><div class="hourly"><div class="hcols">'+cols+'</div>'+
+   '<svg class="hchart" viewBox="0 0 '+W2+' '+H2+'" preserveAspectRatio="none"><defs><linearGradient id="hl" x1="0" x2="1">'+stops+'</linearGradient>'+
+   '<linearGradient id="ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
+   bars+'<path d="'+area+'" fill="url(#ha)"/><path d="'+line+'" fill="none" stroke="url(#hl)" stroke-width="3" stroke-linecap="round"/>'+lbl+'</svg></div>';
+}
 function renderWeatherPage(){
   var tabs=$('#wTabs');tabs.innerHTML='';
   S.cities.forEach(function(id,i){var b=el('button',i===wSel?'on':'',esc(cityById[id].ad));b.onclick=function(){wSel=i;renderWeatherPage()};tabs.appendChild(b)});
-  var c=cityById[S.cities[wSel]],w=WX[c.id],main=$('#wMain'),days=$('#wDays');
-  if(!w){main.innerHTML='<div class="note">Hava durumu yükleniyor. iPad’in internete bağlı olması gerekir.</div>';days.innerHTML='';updateFx();return}
-  var d=w.d,cur=d.current,sz=Math.round(Math.min(window.innerWidth,window.innerHeight)*.17);
-  main.innerHTML='<div class="wbig">'+wicon(cur.weather_code,cur.is_day,sz)+'<span class="tmp">'+Math.round(cur.temperature_2m)+'°</span></div><div class="txt">'+wtxt(cur.weather_code)+'</div>'+
-   '<div class="det"><div><b>Hissedilen</b>'+Math.round(cur.apparent_temperature)+'°</div><div><b>Nem</b>%'+Math.round(cur.relative_humidity_2m)+'</div><div><b>Rüzgâr</b>'+Math.round(cur.wind_speed_10m)+' km/sa</div><div><b>Gün doğumu</b>'+String(d.daily.sunrise[0]).substring(11,16)+'</div><div><b>Gün batımı</b>'+String(d.daily.sunset[0]).substring(11,16)+'</div></div>';
-  days.innerHTML='';
-  var mn=999,mx=-999,i;
-  for(i=0;i<d.daily.time.length&&i<6;i++){mn=Math.min(mn,d.daily.temperature_2m_min[i]);mx=Math.max(mx,d.daily.temperature_2m_max[i])}
-  var span=Math.max(1,mx-mn);
-  for(i=0;i<d.daily.time.length&&i<6;i++){
-    var p=d.daily.time[i].split('-'),dn=i===0?'Bugün':WDS[new Date(+p[0],+p[1]-1,+p[2]).getDay()];
-    var lo=d.daily.temperature_2m_min[i],hi=d.daily.temperature_2m_max[i];
-    days.appendChild(el('div','frow','<div class="fd">'+dn+'</div><div class="fi">'+wicon(d.daily.weather_code[i],1,30)+'</div><div class="fmin">'+Math.round(lo)+'°</div><div class="frng"><i style="left:'+((lo-mn)/span*100).toFixed(1)+'%;width:'+Math.max(4,(hi-lo)/span*100).toFixed(1)+'%"></i></div><div class="fmax">'+Math.round(hi)+'°</div><div class="fr">%'+(d.daily.precipitation_probability_max[i]||0)+'</div>'));
+  var c=cityById[S.cities[wSel]],w=WX[c.id],main=$('#wMain'),pg=$('#pg2');
+  if(!w){main.innerHTML='<div class="note">Hava durumu yükleniyor. iPad’in internete bağlı olması gerekir.</div>';updateFx();return}
+  var d=w.d,cur=d.current,dy=d.daily,kind=wxKind(w),bg=WBG[kind]||WBG.bulut;
+  pg.style.background='radial-gradient(120% 90% at 22% 0%,'+bg[0]+' 0%,'+bg[1]+' 72%)';
+  var sz=Math.round(Math.min(window.innerWidth,window.innerHeight)*.24);
+  var wd=cur.wind_direction_10m,uv=dy.uv_index_max?dy.uv_index_max[0]:null,hum=Math.round(cur.relative_humidity_2m);
+  var sr=String(dy.sunrise[0]).substring(11,16),ss=String(dy.sunset[0]).substring(11,16),cm=tmin(String(cur.time||'').substring(11,16));
+  var f=Math.max(0,Math.min(1,(cm-tmin(sr))/Math.max(1,tmin(ss)-tmin(sr)))),ap=arcPt(f);
+  var dl=tmin(ss)-tmin(sr);
+  var h='<div class="whero"><div class="wh1">'+cicon(cur.weather_code,cur.is_day,sz,true)+
+   '<div class="wh2"><div class="tmp">'+Math.round(cur.temperature_2m)+'<span>°</span></div><div class="txt">'+wtxt(cur.weather_code)+'</div>'+
+   '<div class="hilo"><span style="color:'+tcol(dy.temperature_2m_max[0])+'">↑ '+Math.round(dy.temperature_2m_max[0])+'°</span><span style="color:'+tcol(dy.temperature_2m_min[0])+'">↓ '+Math.round(dy.temperature_2m_min[0])+'°</span><span>Hissedilen '+Math.round(cur.apparent_temperature)+'°</span></div></div></div>'+
+   '<div class="tiles2">'+
+    '<div class="t2"><b>Nem</b><div class="v">%'+hum+'</div><div class="bar"><i style="width:'+hum+'%;background:#6fb4ff"></i></div></div>'+
+    '<div class="t2"><b>Rüzgâr</b><div class="v">'+Math.round(cur.wind_speed_10m)+'<small> km/sa</small></div>'+(wd!=null?'<div class="wdir"><svg viewBox="-12 -12 24 24" width="22" height="22"><circle r="11" fill="none" stroke="rgba(236,233,226,.25)"/><path d="M0 -8L4 6L0 3L-4 6Z" fill="'+bg[2]+'" transform="rotate('+((wd+180)%360)+')"/></svg>'+DIRS[Math.round(wd/22.5)%16]+'</div>':'')+'</div>'+
+    '<div class="t2"><b>UV endeksi</b><div class="v">'+(uv!=null?Math.round(uv):'—')+'<small> '+(uv!=null?uvTxt(uv):'')+'</small></div><div class="bar uv"><i style="left:'+(uv!=null?Math.min(100,uv/11*100):0)+'%"></i></div></div>'+
+    '<div class="t2"><b>Basınç</b><div class="v">'+(cur.surface_pressure?Math.round(cur.surface_pressure):'—')+'<small> hPa</small></div><div class="sub">Bulut %'+(cur.cloud_cover!=null?cur.cloud_cover:'—')+'</div></div>'+
+    '<div class="t2 wide"><b>Güneş</b><div class="sunl"><div><small>Doğuş</small>'+sr+'</div><div><small>Batış</small>'+ss+'</div><div><small>Gün ışığı</small>'+Math.floor(dl/60)+' sa '+pad(dl%60)+' dk</div></div>'+
+      '<svg class="sunarc" viewBox="0 0 300 140"><path d="M24 132A126 100 0 0 1 276 132" fill="none" stroke="rgba(236,233,226,.3)" stroke-width="1.5" stroke-dasharray="3 6"/>'+
+      '<line x1="0" y1="132" x2="300" y2="132" stroke="rgba(236,233,226,.2)" stroke-width="1.5"/>'+(cur.is_day?'<circle cx="'+ap[0].toFixed(1)+'" cy="'+ap[1].toFixed(1)+'" r="22" fill="#ffd36b" opacity=".2"/><circle cx="'+ap[0].toFixed(1)+'" cy="'+ap[1].toFixed(1)+'" r="10" fill="#ffd98a"/>':'<circle cx="150" cy="132" r="5" fill="rgba(236,233,226,.35)"/>')+'</svg></div>'+
+   '</div></div>'+hourlyHTML(d);
+  var mn=999,mx=-999,i,n=Math.min(7,dy.time.length);
+  for(i=0;i<n;i++){mn=Math.min(mn,dy.temperature_2m_min[i]);mx=Math.max(mx,dy.temperature_2m_max[i])}
+  var span=Math.max(1,mx-mn),rows='';
+  for(i=0;i<n;i++){
+    var p=dy.time[i].split('-'),dn=i===0?'Bugün':WD[new Date(+p[0],+p[1]-1,+p[2]).getDay()];
+    var lo=dy.temperature_2m_min[i],hi=dy.temperature_2m_max[i],pp=dy.precipitation_probability_max[i]||0;
+    rows+='<div class="frow"><div class="fd">'+dn+'<small>'+(+p[2])+' '+MON[+p[1]-1]+'</small></div><div class="fi">'+cicon(dy.weather_code[i],1,40,false)+'</div><div class="ft">'+wtxt(dy.weather_code[i])+'</div><div class="fr">'+(pp>=10?'<i class="drop"></i>%'+pp:'')+'</div><div class="fmin">'+Math.round(lo)+'°</div><div class="frng"><i style="left:'+((lo-mn)/span*100).toFixed(1)+'%;width:'+Math.max(5,(hi-lo)/span*100).toFixed(1)+'%;background:linear-gradient(90deg,'+tcol(lo)+','+tcol(hi)+')"></i></div><div class="fmax">'+Math.round(hi)+'°</div></div>';
   }
+  main.innerHTML=h+'<div class="sec"><span class="lbl">7 günlük tahmin</span></div><div class="days">'+rows+'</div><div class="note src">Veriler Open-Meteo’dan · '+hm(new Date(w.t).getHours()*60+new Date(w.t).getMinutes())+' itibarıyla</div>';
   updateFx();
 }
 
-/* ================= dünya saatleri ================= */
-function analogSVG(){
-  var t='';for(var i=0;i<12;i++){var q=i%3===0;t+='<line class="tick'+(q?' q':'')+'" x1="0" y1="-44" x2="0" y2="-'+(q?37:40.5)+'" transform="rotate('+(i*30)+')"/>'}
-  return '<svg viewBox="-50 -50 100 100"><circle class="ring" r="48"/>'+t+'<line class="hh" x1="0" y1="0" x2="0" y2="-24"/><line class="mh" x1="0" y1="0" x2="0" y2="-36"/><line class="sh" x1="0" y1="5" x2="0" y2="-39"/><circle class="pin" r="1.8"/></svg>';
+/* ================= dünya saatleri (Rev03: gökyüzü penceresi) ================= */
+var RAD=Math.PI/180;
+function sunAlt(lat,lon,ms){
+  var d=ms/86400000+2440587.5-2451545.0;
+  var g=(357.529+0.98560028*d)*RAD,q=280.459+0.98564736*d;
+  var L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*RAD,e=(23.439-0.00000036*d)*RAD;
+  var ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L));
+  var gmst=((18.697374558+24.06570982441908*d)%24+24)%24;
+  var H=(gmst*15+lon)*RAD-ra,la=lat*RAD;
+  return Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H))/RAD;
 }
+function moonAge(ms){var a=((ms/86400000+2440587.5-2451550.1)/29.530588853)%1;return a<0?a+1:a}
+function moonName(a){
+  if(a<.03||a>.97)return 'Yeni ay';if(a<.22)return 'Büyüyen hilal';if(a<.28)return 'İlk dördün';if(a<.47)return 'Büyüyen ay';
+  if(a<.53)return 'Dolunay';if(a<.72)return 'Küçülen ay';if(a<.78)return 'Son dördün';return 'Küçülen hilal';
+}
+function moonPath(cx,cy,r,a){
+  var rx=Math.abs(Math.cos(a*2*Math.PI))*r,w=a<.5,s1=w?1:0,s2;
+  if(w)s2=a<.25?0:1;else s2=a<.75?0:1;
+  return 'M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 '+s1+' '+cx+' '+(cy+r)+'A'+rx.toFixed(2)+' '+r+' 0 0 '+s2+' '+cx+' '+(cy-r)+'Z';
+}
+/* gökyüzü renkleri: güneş yüksekliğine göre [üst, alt] */
+var SKY=[[-90,'#04060c','#0a0f1d'],[-18,'#050812','#0d1426'],[-12,'#0a1128','#1d2546'],[-6,'#141d44','#4b3a62'],[-2,'#263068','#b0644f'],[1,'#34508a','#e0915c'],[6,'#3c69a6','#d8b48c'],[14,'#3772b6','#a9c8e4'],[90,'#2c68b0','#9cc3e6']];
+function hex2(c){return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){var x=hex2(a),y=hex2(b);return 'rgb('+[0,1,2].map(function(i){return Math.round((x[i]+(y[i]-x[i])*t)*.86)}).join(',')+')'}
+function skyCols(alt){
+  for(var i=1;i<SKY.length;i++){if(alt<=SKY[i][0]){var a=SKY[i-1],b=SKY[i],t=(alt-a[0])/(b[0]-a[0]);return [mix(a[1],b[1],t),mix(a[2],b[2],t)]}}
+  return [mix(SKY[8][1],SKY[8][1],0),mix(SKY[8][2],SKY[8][2],0)];
+}
+function phaseOf(alt,rising,h){
+  if(alt<-18)return ['Gece',''];
+  if(alt<-6)return rising?['Tan vakti','Gökyüzü ağarmaya başlıyor']:['Akşam','Hava karardı'];
+  if(alt<-0.833)return rising?['Şafak','Mavi saat']:['Alacakaranlık','Mavi saat'];
+  if(alt<6)return rising?['Gün doğumu','Altın saat']:['Gün batımı','Altın saat'];
+  if(!rising&&alt<16)return ['Akşamüstü','Güneş alçalıyor'];
+  if(rising&&alt<16)return ['Sabah','Güneş yükseliyor'];
+  if(h<11)return ['Sabah',''];if(h<14)return ['Öğle','Güneş en yüksekte'];return ['Öğleden sonra',''];
+}
+/* şehrin bugünkü gün doğumu / batımı (dakika, şehir saatiyle). Önce çevrimiçi veri, yoksa hesap */
+function sunTimes(c,p,nowMs){
+  var w=WX[c.id],today=p.y+'-'+pad(p.mo)+'-'+pad(p.d);
+  if(w&&w.d.daily&&w.d.daily.sunrise){
+    var k=w.d.daily.time.indexOf(today);
+    if(k>=0)return {sr:tmin(String(w.d.daily.sunrise[k]).substring(11,16)),ss:tmin(String(w.d.daily.sunset[k]).substring(11,16)),src:'net'};
+  }
+  var mid=nowMs-((p.h*60+p.m)*60+p.s)*1000,sr=-1,ss=-1,prev=sunAlt(c.lat,c.lon,mid);
+  for(var m=5;m<=1440;m+=5){var a=sunAlt(c.lat,c.lon,mid+m*60000);if(prev<-0.833&&a>=-0.833&&sr<0)sr=m;if(prev>=-0.833&&a<-0.833)ss=m;prev=a}
+  return {sr:sr,ss:ss,src:'hesap'};
+}
+function hm(m){m=Math.round(m);return pad(Math.floor(m/60)%24)+':'+pad(m%60)}
+var STARS=(function(){var s='',r=7;for(var i=0;i<34;i++){r=(r*9301+49297)%233280;var x=(r/233280)*300;r=(r*9301+49297)%233280;var y=(r/233280)*118+4;r=(r*9301+49297)%233280;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.5+(r/233280)*.9).toFixed(2)+'"/>'}return s})();
+function skySVG(i){
+  return '<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><defs>'+
+   '<linearGradient id="skg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset="1"/></linearGradient>'+
+   '<radialGradient id="sgl'+i+'"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".85"/><stop offset=".35" stop-color="#ffc66b" stop-opacity=".28"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>'+
+   '<radialGradient id="mgl'+i+'"><stop offset="0" stop-color="#e9eef8" stop-opacity=".35"/><stop offset="1" stop-color="#e9eef8" stop-opacity="0"/></radialGradient></defs>'+
+   '<rect width="300" height="170" fill="url(#skg'+i+')"/>'+
+   '<g class="stars" fill="#fff">'+STARS+'</g>'+
+   '<path d="M24 132A126 100 0 0 1 276 132" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1" stroke-dasharray="2 4"/>'+
+   '<g class="sun"><circle r="30" fill="url(#sgl'+i+')"/><circle r="8.5" fill="#ffe3a0"/><circle r="6.5" fill="#fff4d6"/></g>'+
+   '<g class="moon"><circle r="22" fill="url(#mgl'+i+')"/><circle r="8" fill="rgba(233,238,248,.13)"/><path class="mp" fill="#eef1f6"/></g>'+
+   '<rect y="132" width="300" height="38" fill="rgba(0,0,0,.38)"/><line x1="0" y1="132" x2="300" y2="132" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>'+
+   '<text class="tsr" x="24" y="153" text-anchor="middle"></text><text class="tss" x="276" y="153" text-anchor="middle"></text>'+
+   '<text x="24" y="164" text-anchor="middle" class="tlb">doğuş</text><text x="276" y="164" text-anchor="middle" class="tlb">batış</text></svg>';
+}
+function arcPt(f){var t=Math.PI*(1-Math.max(0,Math.min(1,f)));return [150+126*Math.cos(t),132-100*Math.sin(t)]}
 function buildClocks(){
   var box=$('#clockCards');box.innerHTML='';
   S.cities.forEach(function(id,i){
@@ -585,45 +838,61 @@ function buildClocks(){
     CITIES.forEach(function(c){var o=el('option');o.value=c.id;o.textContent=c.ad;if(c.id===id)o.selected=true;sel.appendChild(o)});
     sel.onchange=function(){S.cities[i]=sel.value;save();buildClocks();refreshWeather();renderChip();renderWeatherPage()};
     col.appendChild(sel);
-    col.appendChild(el('div','cface',analogSVG()));
+    col.appendChild(el('div','sky',skySVG(i)));
+    col.appendChild(el('div','ph','<div class="pn"></div><div class="ps"></div>'));
     col.appendChild(el('div','ctime',''));
     col.appendChild(el('div','cdate',''));
-    col.appendChild(el('div','dbar','<i class="dday"></i><i class="ddot"></i>'));
     col.appendChild(el('div','cinfo',''));
+    col.appendChild(el('div','csun',''));
     col.appendChild(el('div','cweather',''));
     box.appendChild(col);
   });
-  tickClocks();renderClockWeather();
+  tickClocks(true);renderClockWeather();
 }
-function tickClocks(){
-  var now=new Date(),local=parts(now,Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Istanbul');
+function tickClocks(force){
+  var now=new Date(),ms=now.getTime(),local=parts(now,Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Istanbul');
   var lm=Date.UTC(local.y,local.mo-1,local.d,local.h,local.m);
   $$('#clockCards .ccol').forEach(function(col,i){
-    var c=cityById[S.cities[i]],p=parts(now,c.tz),w=WX[c.id];
-    $('.ctime',col).textContent=pad(p.h)+':'+pad(p.m);
+    var c=cityById[S.cities[i]],p=parts(now,c.tz);
+    $('.ctime',col).innerHTML=pad(p.h)+'<span class="cc">:</span>'+pad(p.m);
+    if(!force&&col._m===p.m&&col._c===c.id)return;
+    col._m=p.m;col._c=c.id;
     $('.cdate',col).textContent=dateText(p);
     var diff=Math.round((Date.UTC(p.y,p.mo-1,p.d,p.h,p.m)-lm)/60000),dh=Math.abs(diff)/60;
-    var sr=360,ss=1080;
-    if(w&&w.d.daily&&w.d.daily.sunrise){sr=tmin(String(w.d.daily.sunrise[0]).substring(11,16));ss=tmin(String(w.d.daily.sunset[0]).substring(11,16))}
-    var cur=p.h*60+p.m,isDay=cur>=sr&&cur<ss;
-    var txt=diff===0?'Sizinle aynı saat':(dh%1===0?dh:dh.toFixed(1).replace('.',','))+' saat '+(diff>0?'ileride':'geride');
-    $('.cinfo',col).textContent=(isDay?'Gündüz':'Gece')+' · '+txt;
-    $('.ddot',col).style.left=(cur/14.4).toFixed(2)+'%';
-    var dd=$('.dday',col);dd.style.left=(sr/14.4).toFixed(2)+'%';dd.style.width=((ss-sr)/14.4).toFixed(2)+'%';
-    var hr=(p.h%12+p.m/60)*30,mn=(p.m+p.s/60)*6,sc=p.s*6;
-    $('.hh',col).setAttribute('transform','rotate('+hr+')');
-    $('.mh',col).setAttribute('transform','rotate('+mn+')');
-    $('.sh',col).setAttribute('transform','rotate('+sc+')');
+    $('.cinfo',col).textContent=diff===0?'Sizinle aynı saat':(dh%1===0?dh:dh.toFixed(1).replace('.',','))+' saat '+(diff>0?'ileride':'geride');
+    var alt=sunAlt(c.lat,c.lon,ms),rising=sunAlt(c.lat,c.lon,ms+600000)>alt,st=sunTimes(c,p,ms),cur=p.h*60+p.m;
+    var ph=phaseOf(alt,rising,p.h),sky=$('.sky',col),svg=$('svg',sky),cols=skyCols(alt);
+    $('.s1',svg).setAttribute('stop-color',cols[0]);$('.s2',svg).setAttribute('stop-color',cols[1]);
+    $('.stars',svg).setAttribute('opacity',Math.max(0,Math.min(.85,(-alt-3)/10)).toFixed(2));
+    var sun=$('.sun',svg),moon=$('.moon',svg),age=moonAge(ms),sr=st.sr,ss=st.ss,day=sr>=0&&ss>sr&&cur>=sr&&cur<ss;
+    if(sr<0||ss<0){day=alt>-0.833}
+    if(day){
+      var f=(sr>=0&&ss>sr)?(cur-sr)/(ss-sr):.5,pt=arcPt(f);
+      sun.setAttribute('transform','translate('+pt[0].toFixed(1)+','+pt[1].toFixed(1)+')');sun.style.display='';moon.style.display='none';
+    }else{
+      var len=1440-(ss-sr),g=(sr>=0&&ss>sr)?((cur-ss+1440)%1440)/len:.5,pm=arcPt(g);
+      moon.setAttribute('transform','translate('+pm[0].toFixed(1)+','+pm[1].toFixed(1)+')'+(c.lat<0?' scale(-1,1)':''));
+      $('.mp',moon).setAttribute('d',moonPath(0,0,8,age));moon.style.display='';sun.style.display='none';
+    }
+    $('.tsr',svg).textContent=sr>=0?hm(sr):'—';$('.tss',svg).textContent=ss>=0?hm(ss):'—';
+    $('.pn',col).textContent=ph[0];
+    $('.ps',col).textContent=day?(ph[1]||('Güneş '+Math.round(alt)+'° yukarıda')):(moonName(age)+(ph[1]?' · '+ph[1]:''));
+    var dl=(sr>=0&&ss>sr)?ss-sr:0,nx='';
+    if(sr>=0&&ss>sr){
+      if(cur<sr)nx='Gün doğumuna '+dur(sr-cur);else if(cur<ss)nx='Gün batımına '+dur(ss-cur);else nx='Gün doğumuna '+dur(sr+1440-cur);
+    }
+    $('.csun',col).innerHTML=(dl?'<span>Gün ışığı '+Math.floor(dl/60)+' sa '+pad(dl%60)+' dk</span>':'')+(nx?'<span>'+nx+'</span>':'');
   });
 }
+function dur(m){m=Math.round(m);var h=Math.floor(m/60);return (h?h+' sa ':'')+(m%60)+' dk'}
 function renderClockWeather(){
   $$('#clockCards .ccol').forEach(function(col,i){
     var c=cityById[S.cities[i]],w=WX[c.id],b=$('.cweather',col);
     if(!w){b.innerHTML='';return}
     var cur=w.d.current;
-    b.innerHTML=wicon(cur.weather_code,cur.is_day,26)+Math.round(cur.temperature_2m)+'° · '+wtxt(cur.weather_code);
+    b.innerHTML=cicon(cur.weather_code,cur.is_day,30,false)+'<span>'+Math.round(cur.temperature_2m)+'° · '+wtxt(cur.weather_code)+'</span>';
   });
-  tickClocks();
+  tickClocks(true);
 }
 
 /* ================= ses çekirdeği ================= */
@@ -697,7 +966,8 @@ function closeAlarm(){
 }
 
 /* ================= mutfak: tarifler ================= */
-var RC=[],rsel=-1,rstep=-1;
+var RC=[],rsel=-1,rstep=-1,rcat='Hepsi';
+var RCATS=['Hepsi','Çorbalar','Ana yemekler','Zeytinyağlılar','Pilav ve makarna','Hamur işleri','Kahvaltılık','Meze ve salata','Tatlılar'];
 function speak(t){
   try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}
 }
@@ -708,10 +978,18 @@ function renderRecipes(){
   var list=$('#rList'),view=$('#rView');
   if(rsel<0){
     view.style.display='none';list.style.display='block';list.innerHTML='';
-    RC.forEach(function(r,i){var c=el('div','rrow','<div class="rn">'+esc(r.ad)+'</div><div class="rm">'+esc(r.sure||'')+(r.porsiyon?' · '+esc(r.porsiyon):'')+'</div><div class="ch">›</div>');c.onclick=function(){rsel=i;rstep=-1;renderRecipes()};list.appendChild(c)});
+    var chips=el('div','kchips');
+    RCATS.forEach(function(k){var n=k==='Hepsi'?RC.length:RC.filter(function(r){return r.kat===k}).length;if(!n)return;
+      var b=el('button','kc'+(k===rcat?' on':''),esc(k)+'<i>'+n+'</i>');b.onclick=function(){rcat=k;renderRecipes()};chips.appendChild(b)});
+    list.appendChild(chips);
+    var vis=[];RC.forEach(function(r,i){if(rcat==='Hepsi'||r.kat===rcat)vis.push(i)});
+    var rnd=el('button','btn pri rnd','Bugün ne pişirsem?');rnd.onclick=function(){rsel=vis[Math.floor(Math.random()*vis.length)];rstep=-1;renderRecipes()};list.appendChild(rnd);
+    var grid=el('div','rgrid');
+    vis.forEach(function(i){var r=RC[i];var c=el('div','rcard','<div class="rk">'+esc(r.kat||'')+'</div><div class="rn">'+esc(r.ad)+'</div><div class="rm">'+esc(r.sure||'')+(r.porsiyon?' · '+esc(r.porsiyon):'')+'</div>');c.onclick=function(){rsel=i;rstep=-1;renderRecipes()};grid.appendChild(c)});
+    list.appendChild(grid);
     return;
   }
-  var r=RC[rsel],h='<button class="btn sm" id="rBack">Tarifler</button> <button class="btn sm" id="rTts" style="margin-left:8px">Sesli okuma: '+(S.tts?'açık':'kapalı')+'</button><div class="rtitle">'+esc(r.ad)+'</div>';
+  var r=RC[rsel],h='<button class="btn sm" id="rBack">‹ Tarifler</button> <button class="btn sm" id="rTts" style="margin-left:8px">Sesli okuma: '+(S.tts?'açık':'kapalı')+'</button><div class="rk2">'+esc(r.kat||'')+' · '+esc(r.sure||'')+(r.porsiyon?' · '+esc(r.porsiyon):'')+'</div><div class="rtitle">'+esc(r.ad)+'</div>';
   if(rstep<0){
     h+='<ul class="ing">'+r.malzemeler.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul><div class="row"><button class="btn" id="rRead">Malzemeleri oku</button><button class="btn pri" id="rStart">Adımlara başla</button></div>';
   }else{
@@ -834,6 +1112,7 @@ function updateMini(){
 var AMBS=[{k:'calm',t:'Sakin ortam',s:'Yumuşak akorlar'},{k:'rain',t:'Yağmur',s:'Cama vuran damlalar'},{k:'waves',t:'Dalgalar',s:'Uzak bir kıyı'}];
 function allRadios(){return (CFG.radyolar||[]).map(function(r){return {ad:r.ad,url:r.url,own:false}}).concat((S.radios||[]).map(function(r,i){return {ad:r.ad,url:r.url,own:true,i:i}}))}
 function renderMusic(){
+  if(!$('#ambBtns'))return;
   var ab=$('#ambBtns');ab.innerHTML='';
   AMBS.forEach(function(a){var on=(now.type==='amb'&&now.key===a.k);var b=el('div','tile'+(on?' on':''),'<b>'+a.t+'</b><span>'+(on?'Çalıyor':a.s)+'</span>');b.onclick=function(){playAmb(a.k,a.t)};ab.appendChild(b)});
   var sl=$('#songs');sl.innerHTML='';
@@ -862,18 +1141,11 @@ function buildMusic(){
 }
 
 /* ================= platformlar ================= */
-var PLAT=[
- {ad:'Apple TV+',url:'videos://',ok:true,not:'iOS 12.3 ve üstünde yerleşik TV uygulamasıyla çalışır. Düğme açmazsa ana ekrandan TV uygulamasını açıp Apple Kimliğinizle giriş yapın.',btn:'TV uygulamasını aç'},
- {ad:'Netflix',url:'https://www.netflix.com',ok:false,not:'Güncel Netflix uygulaması bu iPad’in iOS sürümünü desteklemiyor. Telefon, TV veya bilgisayardan izleyin.',btn:'Siteyi dene'},
- {ad:'Prime Video',url:'https://www.primevideo.com',ok:false,not:'Güncel uygulama daha yeni bir iOS ister. Telefon, TV veya bilgisayardan izleyin.',btn:'Siteyi dene'},
- {ad:'HBO Max',url:'https://www.hbomax.com',ok:false,not:'Güncel uygulama daha yeni bir iOS ister. Telefon, TV veya bilgisayardan izleyin.',btn:'Siteyi dene'}
-];
 function buildPlat(){
-  var box=$('#platCards');
-  PLAT.forEach(function(p){
-    var c=el('div','prow','<div class="pn">'+esc(p.ad)+'</div><div class="pd"><span class="ps'+(p.ok?' ok':'')+'">'+(p.ok?'Bu iPad’de olabilir':'Desteklenmiyor')+'</span>'+esc(p.not)+'</div>');
-    var a=el('button','btn'+(p.ok?' pri':''),esc(p.btn));a.style.margin='0';a.onclick=function(){window.location.href=p.url};c.appendChild(a);box.appendChild(c);
-  });
+  $('#tvBtn').onclick=function(){
+    var t0=Date.now();window.location.href='videos://';
+    setTimeout(function(){if(!document.hidden&&Date.now()-t0<4000)toast('TV uygulaması açılmadıysa ana ekrandan açın')},2500);
+  };
 }
 
 /* ================= fotoğraf çerçevesi ================= */
@@ -1205,7 +1477,7 @@ function bindSched(){
 }
 
 /* ================= gezinme ================= */
-var TABS=['Çerçeve','Saatler','Hava','Mutfak','Müzik','İzle'];
+var TABS=['Çerçeve','Saatler','Hava','Mutfak','İzle'];
 var page=0,W=0,pagesEl=$('#pages'),app=$('#app');
 function buildTabs(){
   var t=$('#tabs');t.innerHTML='';
@@ -1281,7 +1553,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev02. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev03. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
@@ -1296,7 +1568,7 @@ function init(){
   loadSavedWeather();
   try{var uc=window.applicationCache;if(uc){var tryReload=function(){if(timers.length||now.type){setTimeout(tryReload,60000)}else location.reload()};
     uc.addEventListener('updateready',function(){try{uc.swapCache()}catch(e){}setTimeout(tryReload,1500)})}}catch(e){}
-  buildClocks();buildKitchen();buildMusic();buildPlat();
+  buildClocks();buildKitchen();buildPlat();$('#mini').onclick=stopAll;
   layout();tickMain();minuteTick();
   setInterval(tickMain,1000);setInterval(minuteTick,30000);
   refreshWeather();setInterval(refreshWeather,15*60*1000);
