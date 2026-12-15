@@ -1,0 +1,45 @@
+{
+  "varsayilanSehirler": [
+    "istanbul",
+    "tokyo",
+    "newyork"
+  ],
+  "slaytSuresiSn": 12,
+  "animasyon": "rastgele",
+  "geceBaslangic": 22,
+  "geceBitis": 7,
+  "ozelGunler": [
+    {
+      "ay": 1,
+      "gun": 1,
+      "mesaj": "Yeni yılınız kutlu olsun! 🎉"
+    },
+    {
+      "ay": 4,
+      "gun": 23,
+      "mesaj": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun!"
+    },
+    {
+      "ay": 5,
+      "gun": 19,
+      "mesaj": "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı kutlu olsun!"
+    },
+    {
+      "ay": 8,
+      "gun": 30,
+      "mesaj": "30 Ağustos Zafer Bayramı kutlu olsun!"
+    },
+    {
+      "ay": 10,
+      "gun": 29,
+      "mesaj": "29 Ekim Cumhuriyet Bayramı kutlu olsun! 🇹🇷"
+    }
+  ],
+  "radyolar": [],
+  "program": {
+    "aktif": false,
+    "ac": "07:00",
+    "kapat": "23:00"
+  },
+  "videoMaxSn": 60
+}

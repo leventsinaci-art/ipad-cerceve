@@ -1,1 +1,10 @@
-# ipad-cerceve
+# iPad Çerçeve
+
+Eski iPad (iOS 12) için saat, hava durumu, fotoğraf çerçevesi, mutfak ve müzik paneli.
+Bu sürüm sunucu gerektirmez: GitHub Pages üzerinden açılır, fotoğraflar `foto/` klasöründen okunur.
+
+iPad'de Safari ile şu adresi açın ve "Ana Ekrana Ekle" deyin:
+
+https://leventsinaci-art.github.io/ipad-cerceve/
+
+Fotoğraf eklemek için `foto/` klasörüne yükleme yapın (Add file → Upload files). Bir veya iki dakika sonra çerçevede görünür.

@@ -1,0 +1,65 @@
+[
+  {
+    "ad": "Menemen",
+    "sure": "15 dk",
+    "porsiyon": "2 kişilik",
+    "malzemeler": [
+      "3 yumurta",
+      "2 orta boy domates",
+      "2 sivri biber",
+      "1 yemek kaşığı tereyağı veya zeytinyağı",
+      "Tuz, pul biber"
+    ],
+    "adimlar": [
+      { "t": "Biberleri ince doğrayın, domatesleri küçük küp küp kesin." },
+      { "t": "Tavada yağı eritin, biberleri ekleyip 3 dakika kavurun.", "dk": 3 },
+      { "t": "Domatesleri ekleyin, suyunu çekene kadar yaklaşık 8 dakika pişirin.", "dk": 8 },
+      { "t": "Tuz ve pul biberi ekleyin, yumurtaları üzerine kırın." },
+      { "t": "Hafifçe karıştırarak 2 ila 3 dakika pişirin. Yumurtalar kıvamına gelince hemen servis edin.", "dk": 3 }
+    ]
+  },
+  {
+    "ad": "Mercimek çorbası",
+    "sure": "40 dk",
+    "porsiyon": "4 kişilik",
+    "malzemeler": [
+      "1 su bardağı kırmızı mercimek",
+      "1 soğan",
+      "1 havuç",
+      "1 küçük patates",
+      "1 yemek kaşığı salça",
+      "2 yemek kaşığı sıvı yağ",
+      "5 su bardağı sıcak su",
+      "Tuz, kimyon, pul biber, limon"
+    ],
+    "adimlar": [
+      { "t": "Soğan, havuç ve patatesi küçük doğrayın. Mercimeği yıkayıp süzün." },
+      { "t": "Tencerede yağı ısıtın, soğanı 3 dakika kavurun.", "dk": 3 },
+      { "t": "Salçayı ekleyip 1 dakika kavurun.", "dk": 1 },
+      { "t": "Havuç, patates ve mercimeği ekleyin, sıcak suyu ilave edin." },
+      { "t": "Kaynayınca ateşi kısın, kapağı aralık bırakıp 25 dakika pişirin.", "dk": 25 },
+      { "t": "Blender ile pürüzsüz hale getirin, tuz ve kimyonu ekleyip 5 dakika daha kaynatın.", "dk": 5 },
+      { "t": "Üzerine pul biber ve limon sıkarak servis edin." }
+    ]
+  },
+  {
+    "ad": "Sebzeli tavuk sote",
+    "sure": "30 dk",
+    "porsiyon": "2 kişilik",
+    "malzemeler": [
+      "400 gram tavuk göğsü, küp doğranmış",
+      "1 soğan",
+      "2 biber",
+      "2 domates",
+      "2 yemek kaşığı sıvı yağ",
+      "Tuz, karabiber, kekik"
+    ],
+    "adimlar": [
+      { "t": "Tavuk küplerini tuz ve karabiberle harmanlayın. Sebzeleri doğrayın." },
+      { "t": "Geniş tavada yağı iyice ısıtın, tavukları yüksek ateşte 6 ila 7 dakika mühürleyin.", "dk": 7 },
+      { "t": "Soğan ve biberleri ekleyip 5 dakika çevirin.", "dk": 5 },
+      { "t": "Domatesleri, kekiği ve gerekirse tuzu ekleyin." },
+      { "t": "Kapağı kapatıp kısık ateşte 15 dakika pişirin. Sıcak servis edin.", "dk": 15 }
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+Buraya jpg, png, gif ve kisa mp4/m4v/mov dosyalari yuklenir.
+Dosya adi 20240315_ornek.jpg gibi tarihle basliyorsa, "bugun tarihte" ozelligi o tarihi kullanir.
+Tarayicidan en fazla 25 MB'lik dosya yuklenir; fotograflari once FOTO_HAZIRLA.bat ile kucultun.
