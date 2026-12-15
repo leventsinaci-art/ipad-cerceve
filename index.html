@@ -343,6 +343,15 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
 .tvn{display:block;font-size:4.4vmin;font-weight:500;letter-spacing:-.01em;color:#fff;margin-top:1.8vmin}
 .tvnote{margin-top:4.5vmin;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
 .act .tvtile{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+
+/* ===== Rev04: caz ===== */
+#jzHint{position:absolute;right:4vmin;top:10vmin;font-size:1.6vmin;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(236,233,226,.8);opacity:0;transition:opacity 1.2s}
+#jzHint i{font-style:normal;color:var(--acc);margin-right:1vmin;font-size:2vmin;letter-spacing:0}
+#jzHint.show{opacity:1}
+#jzHint.show.fade{-webkit-animation:jzf 9s ease forwards;animation:jzf 9s ease forwards}
+@-webkit-keyframes jzf{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes jzf{0%,70%{opacity:1}100%{opacity:0}}
+.tbtn.on{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -358,6 +367,7 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
       <div id="ov">
         <div id="greet"></div>
         <div id="tdy"></div>
+        <div id="jzHint"></div>
         <div id="clockBox"><div id="bigClock">--:--</div><div class="rule"></div><div id="bigDate"></div></div>
         <div id="tree"><svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet"><defs>
 <linearGradient id="tg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d3322"/><stop offset=".45" stop-color="#1d6a43"/><stop offset="1" stop-color="#0b2c1d"/></linearGradient>
@@ -403,7 +413,7 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
   </div>
 
   <div id="nightDim"></div>
-  <div id="top"><div class="ttl" id="ttl"></div><div id="chips"></div><button class="tbtn" id="mini" style="display:none"></button><button class="tbtn" id="btnSleep">Uyku</button><button class="tbtn" id="btnSet">Ayarlar</button></div>
+  <div id="top"><div class="ttl" id="ttl"></div><div id="chips"></div><button class="tbtn" id="mini" style="display:none"></button><button class="tbtn" id="btnJazz">Caz</button><button class="tbtn" id="btnSleep">Uyku</button><button class="tbtn" id="btnSet">Ayarlar</button></div>
   <div id="tabs"></div>
   <div id="toast"></div>
 
@@ -545,6 +555,7 @@ function wicon(code,isDay,sz){
 
 /* ================= şehirler / ayarlar ================= */
 var CITIES=[
+ {id:'meram',ad:'Konya Meram',lat:37.84,lon:32.44,tz:'Europe/Istanbul'},
  {id:'istanbul',ad:'İstanbul',lat:41.01,lon:28.98,tz:'Europe/Istanbul'},
  {id:'ankara',ad:'Ankara',lat:39.93,lon:32.86,tz:'Europe/Istanbul'},
  {id:'izmir',ad:'İzmir',lat:38.42,lon:27.14,tz:'Europe/Istanbul'},
@@ -575,7 +586,7 @@ var CITIES=[
 var cityById={};CITIES.forEach(function(c){cityById[c.id]=c});
 
 var CFG={};
-var DEF={cities:['istanbul','tokyo','newyork'],interval:12,anim:'rastgele',nightStart:22,nightEnd:7,radios:[],tts:true,shuffle:true,frame:'karisik',fx:'oto',sched:null};
+var DEF={jazz:true,jazzSt:0,cities:['istanbul','tokyo','newyork'],interval:12,anim:'rastgele',nightStart:22,nightEnd:7,radios:[],tts:true,shuffle:true,frame:'karisik',fx:'oto',sched:null};
 function defSched(){var o=CFG.program||{},d=[];for(var i=0;i<7;i++)d.push({a:1,on:o.ac||'07:00',off:o.kapat||'23:00'});return {en:!!o.aktif,d:d}}
 var S={};
 function loadSettings(){
@@ -620,7 +631,7 @@ function loadSavedWeather(){
   });
 }
 function refreshWeather(){
-  S.cities.forEach(function(id){
+  wcities().forEach(function(id){
     fetchWeather(cityById[id]).then(function(){renderChip();renderWeatherPage();renderClockWeather();updateFx()}).catch(function(){});
   });
 }
@@ -631,6 +642,7 @@ function renderChip(){
   box.innerHTML='<div class="wl">'+esc(c.ad)+'</div><div class="wrow">'+cicon(cur.weather_code,cur.is_day,Math.round(window.innerHeight*.085),false)+'<span class="wt">'+Math.round(cur.temperature_2m)+'°</span></div><div class="wd">'+wtxt(cur.weather_code)+' · '+Math.round(d.daily.temperature_2m_min[0])+'° / '+Math.round(d.daily.temperature_2m_max[0])+'°</div>';
 }
 var wSel=0;
+function wcities(){var l=['meram'];S.cities.forEach(function(id){if(l.indexOf(id)<0)l.push(id)});return l}
 /* ================= renkli hava ikonları (Rev03) ================= */
 var CIC=0;
 function cicKind(code,isDay){
@@ -730,8 +742,9 @@ function hourlyHTML(d){
 }
 function renderWeatherPage(){
   var tabs=$('#wTabs');tabs.innerHTML='';
-  S.cities.forEach(function(id,i){var b=el('button',i===wSel?'on':'',esc(cityById[id].ad));b.onclick=function(){wSel=i;renderWeatherPage()};tabs.appendChild(b)});
-  var c=cityById[S.cities[wSel]],w=WX[c.id],main=$('#wMain'),pg=$('#pg2');
+  var wl=wcities();if(wSel>=wl.length)wSel=0;
+  wl.forEach(function(id,i){var b=el('button',i===wSel?'on':'',esc(cityById[id].ad));b.onclick=function(){wSel=i;renderWeatherPage()};tabs.appendChild(b)});
+  var c=cityById[wl[wSel]],w=WX[c.id],main=$('#wMain'),pg=$('#pg2');
   if(!w){main.innerHTML='<div class="note">Hava durumu yükleniyor. iPad’in internete bağlı olması gerekir.</div>';updateFx();return}
   var d=w.d,cur=d.current,dy=d.daily,kind=wxKind(w),bg=WBG[kind]||WBG.bulut;
   pg.style.background='radial-gradient(120% 90% at 22% 0%,'+bg[0]+' 0%,'+bg[1]+' 72%)';
@@ -1262,7 +1275,7 @@ function minuteTick(){
   if(amb&&amb.master){try{amb.master.gain.linearRampToValueAtTime(ambLevel(),amb.ac.currentTime+5)}catch(e){}}
   var d=new Date();
   if(d.getHours()===4&&d.getMinutes()===0&&!now.type&&!timers.length){location.reload()}
-  renderChip();setTod();updateFx();
+  renderChip();setTod();updateFx();jzSync();
 }
 function updateTree(){
   var m=String(CFG.yilbasiAgaci||'oto'),d=new Date(),mo=d.getMonth(),da=d.getDate(),on=m==='ac'||(m==='oto'&&((mo===11)||(mo===0&&da<=10)));
@@ -1423,7 +1436,7 @@ function wxKind(w){
   if(k===2)return day?'parcali':'bulut';
   return day?'gunes':'gece';
 }
-function weatherFx(){var c=cityById[S.cities[wSel]],w=WX[c.id];if(!w)return '';return wxKind(w)}
+function weatherFx(){var c=cityById[wcities()[wSel]||'meram'],w=WX[c.id];if(!w)return '';return wxKind(w)}
 function sleepingNow(){return $('#sleep').style.display==='block'}
 function updateFx(){
   if(!fxP){fxP=new Fx($('#fx'));fxW=new Fx($('#wfx'))}
@@ -1476,6 +1489,41 @@ function bindSched(){
   $('#sSchAll').onclick=function(){var m=S.sched.d[1];S.sched.d.forEach(function(d){d.a=m.a;d.on=m.on;d.off=m.off});save();openSettings();toast('Tüm günlere uygulandı')};
 }
 
+
+/* ================= arka fon cazı (Rev04) ================= */
+var JAZZ=[{ad:'Radio Swiss Jazz',url:'https://stream.srg-ssr.ch/m/rsj/mp3_128'},{ad:'FIP Jazz',url:'https://icecast.radiofrance.fr/fipjazz-midfi.mp3'},{ad:'Smooth Jazz',url:'https://smoothjazz.cdnstream1.com/2585_128.mp3'}];
+var jz=new Audio(),jzGest=false,jzTry=0,jzRetry=null;jz.preload='none';
+try{jz.setAttribute('playsinline','');jz.setAttribute('webkit-playsinline','')}catch(e){}
+function jzSt(){var i=+S.jazzSt||0;return JAZZ[i]||JAZZ[0]}
+function jzWant(){return !!S.jazz&&page===0&&!sleepingNow()&&!(typeof sch!=='undefined'&&sch.asleep)&&!now.type}
+function jzUI(){
+  var b=$('#btnJazz');if(b){b.textContent='Caz '+(S.jazz?'açık':'kapalı');b.className='tbtn'+(S.jazz?' on':'')}
+  var h=$('#jzHint');if(!h)return;
+  var playing=!jz.paused&&!jz.ended;
+  if(S.jazz&&page===0&&!jzGest){h.innerHTML='<i>♪</i>Caz için ekrana dokunun';h.className='show'}
+  else if(playing){h.innerHTML='<i>♪</i>'+esc(jzSt().ad);h.className='show fade'}
+  else h.className='';
+}
+function jzSync(){
+  if(jzWant()&&jzGest){
+    if(jz.paused){
+      var u=jzSt().url;if(jz.getAttribute('data-u')!==u){jz.src=u;jz.setAttribute('data-u',u)}
+      var pr=jz.play();if(pr&&pr.catch)pr.catch(function(){});
+    }
+  }else if(!jz.paused){jz.pause()}
+  jzUI();
+}
+jz.addEventListener('playing',function(){jzTry=0;jzUI()});
+jz.addEventListener('error',function(){
+  if(!S.jazz)return;jzTry++;
+  if(jzTry<=JAZZ.length){S.jazzSt=((+S.jazzSt||0)+1)%JAZZ.length;jz.removeAttribute('data-u');jzSync()}
+  else{clearTimeout(jzRetry);jzRetry=setTimeout(function(){jzTry=0;jz.removeAttribute('data-u');jzSync()},60000)}
+});
+jz.addEventListener('stalled',function(){clearTimeout(jzRetry);jzRetry=setTimeout(function(){if(jzWant()&&jz.readyState<3){jz.removeAttribute('data-u');jz.pause();jzSync()}},15000)});
+function jzGesture(e){if(e&&e.target&&e.target.closest&&e.target.closest('#btnJazz'))return;if(!jzGest){jzGest=true;jzSync()}}
+['touchend','click'].forEach(function(e){document.addEventListener(e,jzGesture,true)});
+function jzToggle(ev){if(ev)ev.stopPropagation();S.jazz=!S.jazz;save();jzGest=true;jzSync();toast(S.jazz?'Caz açık · '+jzSt().ad:'Caz kapalı')}
+
 /* ================= gezinme ================= */
 var TABS=['Çerçeve','Saatler','Hava','Mutfak','İzle'];
 var page=0,W=0,pagesEl=$('#pages'),app=$('#app');
@@ -1500,7 +1548,7 @@ function go(i,instant){
   if(page===2)renderWeatherPage();
   $$('.page').forEach(function(pg){pg.classList.remove('act')});
   var cur=$('#pg'+page);void cur.offsetWidth;cur.classList.add('act');
-  updateFx();
+  updateFx();jzSync();
 }
 var uiTimer=null,homeTimer=null;
 function bump(){
@@ -1522,8 +1570,8 @@ app.addEventListener('mouseup',function(e){swEnd(e.clientX,e.clientY)});
 document.addEventListener('keydown',function(e){if(e.keyCode===39)go(page+1);if(e.keyCode===37)go(page-1)});
 
 /* ================= uyku ve ayarlar ================= */
-function openSleep(){$('#sleep').style.display='block';updateFx()}
-function wake(){$('#sleep').style.display='none';if(sch.asleep)sch.until=Date.now()+180000;updateFx();bump()}
+function openSleep(){$('#sleep').style.display='block';updateFx();jzSync()}
+function wake(){$('#sleep').style.display='none';if(sch.asleep)sch.until=Date.now()+180000;updateFx();bump();setTimeout(jzSync,50)}
 function selHTML(id,opts,val){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===String(val)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'}
 function openSettings(){
   var hours=[];for(var h=0;h<24;h++)hours.push([h,pad(h)+':00']);
@@ -1536,6 +1584,11 @@ function openSettings(){
    '<div class="r"><label>Atmosfer efekti</label>'+selHTML('sFx',[['oto','Otomatik (mevsime göre)'],['hava','Hava durumuna göre'],['kar','Kar'],['yildiz','Yıldızlar'],['ates','Ateşböcekleri'],['yagmur','Yağmur'],['kapali','Kapalı']],S.fx)+'</div>'+
    '<div class="r"><label>Gece modu başlangıç</label>'+selHTML('sNs',hours,S.nightStart)+'</div>'+
    '<div class="r"><label>Gece modu bitiş</label>'+selHTML('sNe',hours,S.nightEnd)+'</div>'+
+   '<div class="sec"><span class="lbl">Arka fon cazı</span></div>'+
+   '<div class="r"><label>Çerçevede caz</label>'+selHTML('sJz',[['1','Açık'],['0','Kapalı']],S.jazz?'1':'0')+'</div>'+
+   '<div class="r"><label>Radyo</label>'+selHTML('sJzSt',JAZZ.map(function(j,i){return [i,j.ad]}),+S.jazzSt||0)+'</div>'+
+   '<div class="note">Caz yalnızca Çerçeve sayfasında, internetten çalar. Sesi iPad’in ses tuşlarıyla ayarlayın.</div>'+
+   '<div class="sec"><span class="lbl">Mutfak</span></div>'+
    '<div class="r"><label>Tarifleri sesli oku</label>'+selHTML('sTts',[['1','Açık'],['0','Kapalı']],S.tts?'1':'0')+'</div>'+
    schedHTML()+
    '<div class="sec"><span class="lbl">Sistem</span></div>'+
@@ -1546,6 +1599,8 @@ function openSettings(){
   $('#sNs').onchange=function(){S.nightStart=+this.value;save();minuteTick()};
   $('#sNe').onchange=function(){S.nightEnd=+this.value;save();minuteTick()};
   $('#sTts').onchange=function(){S.tts=this.value==='1';save()};
+  $('#sJz').onchange=function(){S.jazz=this.value==='1';save();jzSync()};
+  $('#sJzSt').onchange=function(){S.jazzSt=+this.value;save();jz.removeAttribute('data-u');jz.pause();jzSync()};
   $('#sFrame').onchange=function(){S.frame=this.value;save()};
   $('#sFx').onchange=function(){S.fx=this.value;save();updateFx()};
   bindSched();
@@ -1553,14 +1608,14 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev03. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev04. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
 /* ================= başlangıç ================= */
 function init(){
   buildTabs();
-  $('#btnSleep').onclick=openSleep;$('#btnSet').onclick=openSettings;
+  $('#btnSleep').onclick=openSleep;$('#btnJazz').onclick=jzToggle;jzUI();$('#btnSet').onclick=openSettings;
   $('#sleep').addEventListener('touchstart',function(e){e.preventDefault();wake()});
   $('#sleep').addEventListener('click',wake);
   $('#settings').addEventListener('click',function(e){if(e.target===this)this.style.display='none'});
