@@ -481,7 +481,7 @@ function loadSavedWeather(){
 }
 function refreshWeather(){
   S.cities.forEach(function(id){
-    fetchWeather(cityById[id]).then(function(){renderChip();renderWeatherPage();renderClockWeather()}).catch(function(){});
+    fetchWeather(cityById[id]).then(function(){renderChip();renderWeatherPage();renderClockWeather();updateFx()}).catch(function(){});
   });
 }
 function renderChip(){
@@ -954,7 +954,11 @@ function newP(kind,w,h,init){
     else{p.l=3;p.d=(22+Math.random()*8)*u;p.a=.13+Math.random()*.1;p.s=(1.6+Math.random()*.6)*u;p.sw=.4*u;p.dr=1.4;p.si=2;p.c=0}
     if(!init)p.y=-p.d;
   }
-  else if(kind==='yagmur'){p.s=10+p.r*9;p.len=10+p.r*16;if(!init)p.y=-24}
+  else if(RAINK[kind]){var R=RAINK[kind];p.s=R.s[0]+p.r*R.s[1];p.len=R.len[0]+p.r*R.len[1];p.x=Math.random()*(w+200);if(!init)p.y=-24-Math.random()*40}
+  else if(kind==='bulut'||kind==='parcali'){p.sp=.12+p.r*.2;p.cw=w*(.4+Math.random()*.35);p.ch=p.cw*140/320;p.x=Math.random()*(w+p.cw)-p.cw;p.y=Math.random()*h*.62;p.a=kind==='bulut'?.14+Math.random()*.12:.13+Math.random()*.1;p.v=Math.floor(Math.random()*3)}
+  else if(kind==='sis'){p.cw=w*(.8+Math.random()*.5);p.ch=h*(.24+Math.random()*.18);p.x=Math.random()*(w+p.cw)-p.cw;p.y=h*(.25+Math.random()*.65)-p.ch/2;p.sp=(.1+p.r*.18)*(Math.random()<.5?-1:1);p.a=.17+Math.random()*.12}
+  else if(kind==='gunes'){p.sz=1+p.r*1.8;p.vx=(p.r-.5)*.3;p.vy=-(.05+Math.random()*.2);p.sp=.4+Math.random();p.y=Math.random()*h}
+  else if(kind==='gece'){p.y=Math.random()*h;p.sz=.5+p.r*1.5;p.sp=.6+Math.random()*2}
   else if(kind==='yildiz'){p.y=Math.random()*h;p.sz=.5+p.r*1.5;p.sp=.6+Math.random()*2}
   else if(kind==='ates'){p.y=h*.3+Math.random()*h*.7;p.sz=1.5+p.r*2;p.vx=(Math.random()-.5)*.5;p.vy=-(.1+Math.random()*.4);p.sp=.5+Math.random()*1.2}
   return p;
@@ -982,7 +986,29 @@ function snowSprites(){
     })});
   SNOWSPR={s:soft,c:crys};return SNOWSPR;
 }
-var FXN={kar:80,yagmur:80,yildiz:60,ates:20};
+var FXN={kar:80,yagmur:90,cise:55,saganak:150,firtina:150,yildiz:60,gece:60,ates:20,bulut:6,parcali:4,sis:7,gunes:24};
+var WSPR=null;
+function wxSprites(){
+  if(WSPR)return WSPR;
+  function mk(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c}
+  function blob(x,cx,cy,r,a){var g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(.55,'rgba(255,255,255,'+(a*.5)+')');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill()}
+  var SETS=[[[90,84,52],[150,66,60],[212,84,50],[130,92,44],[190,96,40],[60,98,34],[250,98,34]],[[80,88,48],[140,70,58],[200,76,54],[250,96,36],[120,100,40]],[[70,92,42],[120,74,56],[180,62,58],[236,84,48],[160,98,44],[274,100,30]]];
+  var cl=SETS.map(function(set){return mk(320,140,function(x){set.forEach(function(b){blob(x,b[0],b[1],b[2],.5)})})});
+  var fog=mk(512,160,function(x,w,h){x.save();x.translate(w/2,h/2);x.scale(1,h/w);var g=x.createRadialGradient(0,0,0,0,0,w/2);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.5,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,w/2,0,6.283);x.fill();x.restore()});
+  var moonG=mk(200,200,function(x,w){var c=w/2,g=x.createRadialGradient(c,c,w*.08,c,c,c);g.addColorStop(0,'rgba(220,230,255,.3)');g.addColorStop(1,'rgba(220,230,255,0)');x.fillStyle=g;x.fillRect(0,0,w,w)});
+  var moon=mk(100,100,function(x,w){var c=w/2,R=w*.34;x.fillStyle='rgba(246,243,228,.95)';x.beginPath();x.arc(c,c,R,0,6.283);x.fill();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(c+R*.5,c-R*.22,R*.92,0,6.283);x.fill()});
+  WSPR={cl:cl,fog:fog,moonG:moonG,moon:moon};return WSPR;
+}
+function drawSun(x,w,h,t){
+  var cx=w*.86,cy=h*.08,R=Math.max(w,h)*.62,pl=.88+.12*Math.sin(t/2600);
+  var g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,'rgba(255,214,140,'+(.3*pl).toFixed(3)+')');g.addColorStop(.35,'rgba(255,196,110,'+(.1*pl).toFixed(3)+')');g.addColorStop(1,'rgba(255,190,100,0)');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.save();x.translate(cx,cy);x.rotate(t/90000);x.fillStyle='rgba(255,226,165,'+(.045*pl).toFixed(3)+')';
+  for(var i=0;i<8;i++){x.rotate(Math.PI/4);x.beginPath();x.moveTo(0,0);x.lineTo(R*1.5,-R*.07);x.lineTo(R*1.5,R*.07);x.closePath();x.fill()}
+  x.restore();
+}
+function makeBolt(w,h){var x=w*(.15+Math.random()*.7),y=0,pts=[[x,y]];while(y<h*.62){y+=h/12+Math.random()*h/16;x+=(Math.random()-.5)*w*.07;pts.push([x,y])}return pts}
+var RAINK={cise:{s:[6,4],len:[6,8],dx:-.7,a:.24,lw:.9},yagmur:{s:[10,9],len:[10,16],dx:-1.6,a:.32,lw:1},saganak:{s:[15,10],len:[16,22],dx:-3,a:.4,lw:1.3},firtina:{s:[15,10],len:[16,22],dx:-3.4,a:.42,lw:1.3}};
 function Fx(c){var self=this;this.c=c;this.ctx=c.getContext('2d');this.kind='';this.p=[];this.on=false;this.last=0;this.w=0;this.h=0;
   this.loop=function(t){if(!self.on)return;requestAnimationFrame(self.loop);if(t-self.last<33)return;self.last=t;self.draw(t)}}
 Fx.prototype.set=function(kind){
@@ -990,6 +1016,7 @@ Fx.prototype.set=function(kind){
   this.kind=kind;
   if(!kind){this.on=false;try{this.ctx.clearRect(0,0,this.w,this.h)}catch(e){}return}
   this.w=this.c.width=window.innerWidth;this.h=this.c.height=window.innerHeight;
+  this.nl=0;this.fl=0;this.bolt=null;
   this.p=[];for(var i=0;i<(FXN[kind]||0);i++)this.p.push(newP(kind,this.w,this.h,true));
   if(!this.on){this.on=true;requestAnimationFrame(this.loop)}
 };
@@ -1004,9 +1031,29 @@ Fx.prototype.draw=function(t){
       if(q.c){q.rot+=q.rv;x.save();x.translate(q.x,q.y);x.rotate(q.rot);x.drawImage(SP.c[q.si],-q.d/2,-q.d/2,q.d,q.d);x.restore()}
       else x.drawImage(SP.s[q.si],q.x-q.d/2,q.y-q.d/2,q.d,q.d)}
     x.globalAlpha=1}
-  else if(k==='yagmur'){x.strokeStyle='rgba(200,215,240,.32)';x.lineWidth=1;x.beginPath();
-    for(i=0;i<a.length;i++){q=a[i];q.y+=q.s;q.x-=1.6;if(q.y>h+20)Object.assign(q,newP(k,w,h,false));x.moveTo(q.x,q.y);x.lineTo(q.x-2,q.y+q.len)}
-    x.stroke()}
+  else if(RAINK[k]){var R=RAINK[k];x.strokeStyle='rgba(200,215,240,'+R.a+')';x.lineWidth=R.lw;x.beginPath();
+    for(i=0;i<a.length;i++){q=a[i];q.y+=q.s;q.x+=R.dx;if(q.y>h+20||q.x<-20){q.x=Math.random()*(w+200);q.y=-24-Math.random()*40}x.moveTo(q.x,q.y);x.lineTo(q.x-R.dx*q.len/q.s,q.y-q.len)}
+    x.stroke();
+    if(k==='firtina'){
+      if(t>this.nl){if(this.nl){this.fl=1;this.bolt=makeBolt(w,h)}this.nl=t+7000+Math.random()*9000}
+      if(this.fl>0){x.fillStyle='rgba(215,226,255,'+(this.fl*.24).toFixed(3)+')';x.fillRect(0,0,w,h);
+        if(this.bolt&&this.fl>.45){var b=this.bolt,j;x.lineJoin='round';
+          x.strokeStyle='rgba(170,195,255,'+(this.fl*.3).toFixed(3)+')';x.lineWidth=8;x.beginPath();x.moveTo(b[0][0],b[0][1]);for(j=1;j<b.length;j++)x.lineTo(b[j][0],b[j][1]);x.stroke();
+          x.strokeStyle='rgba(245,248,255,'+this.fl.toFixed(3)+')';x.lineWidth=2.4;x.beginPath();x.moveTo(b[0][0],b[0][1]);for(j=1;j<b.length;j++)x.lineTo(b[j][0],b[j][1]);x.stroke()}
+        this.fl-=.08;if(this.fl<=0)this.bolt=null}}}
+  else if(k==='bulut'||k==='parcali'){var SC=wxSprites();
+    if(k==='parcali')drawSun(x,w,h,t);
+    for(i=0;i<a.length;i++){q=a[i];q.x+=q.sp;if(q.x>w)q.x=-q.cw;x.globalAlpha=q.a;x.drawImage(SC.cl[q.v],q.x,q.y,q.cw,q.ch)}
+    x.globalAlpha=1}
+  else if(k==='sis'){var SF=wxSprites();
+    for(i=0;i<a.length;i++){q=a[i];q.x+=q.sp;if(q.x>w)q.x=-q.cw;else if(q.x<-q.cw)q.x=w;x.globalAlpha=q.a;x.drawImage(SF.fog,q.x,q.y,q.cw,q.ch)}
+    x.globalAlpha=1}
+  else if(k==='gunes'){drawSun(x,w,h,t);
+    for(i=0;i<a.length;i++){q=a[i];q.x+=q.vx+Math.sin(t/2500+q.ph)*.2;q.y+=q.vy;if(q.y<-10){q.y=h+10;q.x=Math.random()*w}
+      x.fillStyle='rgba(255,228,170,'+(.15+.45*(.5+.5*Math.sin(t/1000*q.sp+q.ph))).toFixed(2)+')';x.beginPath();x.arc(q.x,q.y,q.sz,0,6.283);x.fill()}}
+  else if(k==='gece'){var SM=wxSprites(),ms=Math.min(w,h);
+    x.drawImage(SM.moonG,w*.86-ms*.2,h*.14-ms*.2,ms*.4,ms*.4);x.drawImage(SM.moon,w*.86-ms*.05,h*.14-ms*.05,ms*.1,ms*.1);
+    for(i=0;i<a.length;i++){q=a[i];x.fillStyle='rgba(255,255,255,'+(.2+.65*(.5+.5*Math.sin(t/1000*q.sp+q.ph))).toFixed(2)+')';x.beginPath();x.arc(q.x,q.y,q.sz,0,6.283);x.fill()}}
   else if(k==='yildiz'){
     for(i=0;i<a.length;i++){q=a[i];x.fillStyle='rgba(255,255,255,'+(.2+.65*(.5+.5*Math.sin(t/1000*q.sp+q.ph))).toFixed(2)+')';x.beginPath();x.arc(q.x,q.y,q.sz,0,6.283);x.fill()}}
   else if(k==='ates'){
@@ -1019,6 +1066,7 @@ if(typeof Object.assign!=='function'){Object.assign=function(t,s){for(var k in s
 var fxP=null,fxW=null;
 function resolveFx(){
   var m=S.fx;if(m==='kapali')return '';
+  if(m==='hava'){var c0=cityById[S.cities[0]],w0=c0&&WX[c0.id];return w0?wxKind(w0):''}
   if(m!=='oto')return m;
   var d=new Date(),mo=d.getMonth(),h=d.getHours();
   if(mo===11||mo<=1)return 'kar';
@@ -1026,14 +1074,19 @@ function resolveFx(){
   if(mo>=4&&mo<=8&&h>=18)return 'ates';
   return '';
 }
-function weatherFx(){
-  var c=cityById[S.cities[wSel]],w=WX[c.id];if(!w)return '';
-  var cur=w.d.current,k=cur.weather_code;
-  if((k>=71&&k<=77)||k===85||k===86)return 'kar';
-  if((k>=51&&k<=67)||(k>=80&&k<=82)||k>=95)return 'yagmur';
-  if(k<=1&&cur.is_day===0)return 'yildiz';
-  return '';
+function wxKind(w){
+  var cur=w.d.current,k=cur.weather_code,day=cur.is_day!==0;
+  if(k===95||k===96||k===99)return 'firtina';
+  if(k===71||k===73||k===75||k===77||k===85||k===86)return 'kar';
+  if(k===65||k===66||k===67||k===82)return 'saganak';
+  if(k===61||k===63||k===80||k===81)return 'yagmur';
+  if(k>=51&&k<=57)return 'cise';
+  if(k===45||k===48)return 'sis';
+  if(k===3)return 'bulut';
+  if(k===2)return day?'parcali':'bulut';
+  return day?'gunes':'gece';
 }
+function weatherFx(){var c=cityById[S.cities[wSel]],w=WX[c.id];if(!w)return '';return wxKind(w)}
 function sleepingNow(){return $('#sleep').style.display==='block'}
 function updateFx(){
   if(!fxP){fxP=new Fx($('#fx'));fxW=new Fx($('#wfx'))}
@@ -1143,7 +1196,7 @@ function openSettings(){
    '<div class="r"><label>Fotoğraf süresi</label>'+selHTML('sInt',[[6,'6 saniye'],[10,'10 saniye'],[12,'12 saniye'],[20,'20 saniye'],[30,'30 saniye'],[60,'1 dakika']],S.interval)+'</div>'+
    '<div class="r"><label>Hareket</label>'+selHTML('sAnim',[['rastgele','Rastgele'],['yakinlasma','Yakınlaşma'],['kayma','Kayma'],['yumusak','Yumuşak']],S.anim)+'</div>'+
    '<div class="r"><label>Çerçeve</label>'+selHTML('sFrame',[['karisik','Karışık'],['tam','Tam ekran'],['gal','Galeri'],['cine','Sinema']],S.frame)+'</div>'+
-   '<div class="r"><label>Atmosfer efekti</label>'+selHTML('sFx',[['oto','Otomatik'],['kar','Kar'],['yildiz','Yıldızlar'],['ates','Ateşböcekleri'],['yagmur','Yağmur'],['kapali','Kapalı']],S.fx)+'</div>'+
+   '<div class="r"><label>Atmosfer efekti</label>'+selHTML('sFx',[['oto','Otomatik (mevsime göre)'],['hava','Hava durumuna göre'],['kar','Kar'],['yildiz','Yıldızlar'],['ates','Ateşböcekleri'],['yagmur','Yağmur'],['kapali','Kapalı']],S.fx)+'</div>'+
    '<div class="r"><label>Gece modu başlangıç</label>'+selHTML('sNs',hours,S.nightStart)+'</div>'+
    '<div class="r"><label>Gece modu bitiş</label>'+selHTML('sNe',hours,S.nightEnd)+'</div>'+
    '<div class="r"><label>Tarifleri sesli oku</label>'+selHTML('sTts',[['1','Açık'],['0','Kapalı']],S.tts?'1':'0')+'</div>'+
@@ -1163,7 +1216,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev00. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev01. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
