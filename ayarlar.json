@@ -41,5 +41,6 @@
     "ac": "07:00",
     "kapat": "23:00"
   },
-  "videoMaxSn": 60
+  "videoMaxSn": 60,
+  "yilbasiAgaci": "oto"
 }

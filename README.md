@@ -1,4 +1,4 @@
-# iPad Çerçeve
+# iPad Çerçeve (Rev00)
 
 Eski iPad (iOS 12) için saat, hava durumu, fotoğraf çerçevesi, mutfak ve müzik paneli.
 Bu sürüm sunucu gerektirmez: GitHub Pages üzerinden açılır, fotoğraflar `foto/` klasöründen okunur.
