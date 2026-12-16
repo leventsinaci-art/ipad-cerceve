@@ -1467,17 +1467,18 @@ Loop.prototype.stop=function(){this.on=false};
 
 /* ================= Rev07: Ortam — Pexels ücretsiz lisanslı gerçek çekimler ================= */
 var SC=[
-  {k:'somine',ad:'Şömine',snd:'fire',v:[14054600,12917294,15504946]},
-  {k:'okyanus',ad:'Okyanus',snd:'waves',v:[3116760,3009253,27639726]},
-  {k:'orman',ad:'Orman',snd:'forest',v:[5535406,36107556,857042]},
-  {k:'safari',ad:'Safari',snd:'savanna',v:[11760783,34746055,34428368]},
+  {k:'somine',ad:'Şömine',snd:'fire',v:[6616294,11751758,26583810]},
+  {k:'okyanus',ad:'Okyanus',snd:'waves',v:[3116760,3009253]},
+  {k:'orman',ad:'Orman',snd:'forest',v:[5535406,857042]},
+  {k:'safari',ad:'Safari',snd:'savanna',v:[11760783]},
   {k:'gokyuzu',ad:'Gökyüzü',snd:'sky',v:[2865145,5094475]},
   {k:'evren',ad:'Uzaydan Dünya',snd:'calm',v:[10409075]},
   {k:'kutup',ad:'Kuzey ışıkları',snd:'arctic',v:[31280471,28492331,35206733]}];
 var scOpen=false,scIdx=0,scBarT=null,scBuilt=false,scClip=0,scTimer=null,scFront=0,scGen=0;
-var PXU={2865145:'2865145-hd_1920_1080_30fps.mp4',5094475:'5094475-hd_1920_1080_24fps.mp4',10409075:'10409075-hd_1920_1080_24fps.mp4'};
+var PXU={6616294:'6616294-hd_1920_1080_25fps.mp4',11751758:'11751758-uhd_2560_1440_25fps.mp4',26583810:'11964988_2560_1440_24fps.mp4',3116760:'3116760-hd_1920_1080_25fps.mp4',3009253:'3009253-uhd_2560_1440_30fps.mp4',5535406:'5535406-hd_1920_1080_30fps.mp4',857042:'857042-hd_1920_1080_30fps.mp4',11760783:'11760783-uhd_2732_1440_30fps.mp4',2865145:'2865145-hd_1920_1080_30fps.mp4',5094475:'5094475-hd_1920_1080_24fps.mp4',10409075:'10409075-hd_1920_1080_24fps.mp4'};
 function pxUrls(id){
-  var l=[],c=null;if(PXU[id])l.push('https://videos.pexels.com/video-files/'+id+'/'+PXU[id]);try{c=localStorage.getItem('cerceve.px.'+id)}catch(e){}
+  if(PXU[id])return ['https://videos.pexels.com/video-files/'+id+'/'+PXU[id]];
+  var l=[],c=null;try{c=localStorage.getItem('cerceve.px.'+id)}catch(e){}
   if(c)l.push(c);
   [['hd',1920,1080],['hd',2048,1080],['hd',1920,1012],['hd',1280,720],['hd',1366,720],['uhd',2560,1440],['uhd',2732,1440],['uhd',3840,2160]].forEach(function(r){[30,25,24,60,50].forEach(function(f){l.push('https://videos.pexels.com/video-files/'+id+'/'+id+'-'+r[0]+'_'+r[1]+'_'+r[2]+'_'+f+'fps.mp4')})});
   l.push('https://www.pexels.com/download/video/'+id+'/');
@@ -1487,7 +1488,7 @@ function pxPlay(v,id,gen,ok,bad){
   var urls=pxUrls(id),i=0;
   function next(){
     if(gen!==scGen)return;if(i>=urls.length){bad();return}
-    var u=urls[i++],to=setTimeout(function(){v.oncanplay=null;v.onerror=null;next()},10000);v.onerror=function(){clearTimeout(to);next()};
+    var u=urls[i++],to=setTimeout(function(){v.oncanplay=null;v.onerror=null;next()},20000);v.onerror=function(){clearTimeout(to);next()};
     v.oncanplay=function(){clearTimeout(to);v.oncanplay=null;v.onerror=null;if(gen!==scGen)return;try{localStorage.setItem('cerceve.px.'+id,u)}catch(e){}ok()};
     v.src=u;try{v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){next()}
   }
@@ -2026,7 +2027,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev10. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev11. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
