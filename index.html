@@ -469,7 +469,7 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
       </div>
     </section>
   </div>
-  <div id="scn"><div id="scV"><video muted playsinline webkit-playsinline preload="auto"></video><video muted playsinline webkit-playsinline preload="auto"></video></div><div id="scS"></div><div id="scHint"></div><div id="scBar"><button id="scPrev">‹</button><div id="scName"></div><button id="scNext">›</button><button id="scSnd">Sesi kapat</button><button id="scClose">Kapat</button></div></div>
+  <div id="scn"><div id="scV"><video muted playsinline webkit-playsinline preload="auto"></video><video muted playsinline webkit-playsinline preload="auto"></video></div><div id="scS"></div><div id="scHint"></div><div id="scBar"><button id="scPrev" style="display:none">‹</button><div id="scName"></div><button id="scNext" style="display:none">›</button><button id="scSnd">Sesi kapat</button><button id="scClose">Kapat</button></div></div>
 
   <div id="nightDim"></div>
   <div id="top"><div class="ttl" id="ttl"></div><div id="chips"></div><button class="tbtn" id="mini" style="display:none"></button><button class="tbtn" id="btnJazz">Caz</button><button class="tbtn" id="btnSleep">Uyku</button><button class="tbtn" id="btnSet">Ayarlar</button></div>
@@ -1382,7 +1382,6 @@ function rotNext(){
   if(modalOpen()||timers.length||$('#alarm').style.display==='block'){rotReset();return}
   var c=[0,1,2,5,6].filter(function(p){return p!==page}),n=c[Math.floor(Math.random()*c.length)];
   go(n);
-  if(n===6)openScene(SC[Math.floor(Math.random()*SC.length)].k);
 }
 
 
@@ -1466,14 +1465,7 @@ Loop.prototype.stop=function(){this.on=false};
 
 
 /* ================= Rev07: Ortam — Pexels ücretsiz lisanslı gerçek çekimler ================= */
-var SC=[
-  {k:'somine',ad:'Şömine',snd:'fire',v:[6616294,11751758,26583810]},
-  {k:'okyanus',ad:'Okyanus',snd:'waves',v:[3116760,3009253]},
-  {k:'orman',ad:'Orman',snd:'forest',v:[5535406,857042]},
-  {k:'safari',ad:'Safari',snd:'savanna',v:[11760783]},
-  {k:'gokyuzu',ad:'Gökyüzü',snd:'sky',v:[2865145,5094475]},
-  {k:'evren',ad:'Uzaydan Dünya',snd:'calm',v:[10409075]},
-  {k:'kutup',ad:'Kuzey ışıkları',snd:'arctic',v:[31280471,28492331,35206733]}];
+var SC=[{k:'somine',ad:'Şömine',snd:'fire',v:[6616294,11751758,26583810]}];
 var scOpen=false,scIdx=0,scBarT=null,scBuilt=false,scClip=0,scTimer=null,scFront=0,scGen=0;
 var PXU={6616294:'6616294-hd_1920_1080_25fps.mp4',11751758:'11751758-uhd_2560_1440_25fps.mp4',26583810:'11964988_2560_1440_24fps.mp4',3116760:'3116760-hd_1920_1080_25fps.mp4',3009253:'3009253-uhd_2560_1440_30fps.mp4',5535406:'5535406-hd_1920_1080_30fps.mp4',857042:'857042-hd_1920_1080_30fps.mp4',11760783:'11760783-uhd_2732_1440_30fps.mp4',2865145:'2865145-hd_1920_1080_30fps.mp4',5094475:'5094475-hd_1920_1080_24fps.mp4',10409075:'10409075-hd_1920_1080_24fps.mp4'};
 function pxUrls(id){
@@ -1512,7 +1504,7 @@ function openScene(k){
   $('#scName').textContent=SC[i].ad;$('#scSnd').textContent=S.scSnd?'Sesi kapat':'Sesi aç';scBar(true);
   scPlayClip();scSoundStart();jzSync();rotReset();
 }
-function stepScene(d){openScene(SC[(scIdx+d+SC.length)%SC.length].k)}
+function stepScene(d){closeScene();goStep(d)}
 function closeScene(){
   if(!scOpen)return;scOpen=false;scGen++;clearTimeout(scTimer);
   $$('#scV video').forEach(function(v){v.className='';try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});
@@ -1539,7 +1531,7 @@ function buildScenes(){
   sh.addEventListener('mousedown',function(e){down(e.clientX,e.clientY)});
   sh.addEventListener('mouseup',function(e){up(e.clientX,e.clientY)});
   $('#scPrev').onclick=function(){stepScene(-1)};$('#scNext').onclick=function(){stepScene(1)};
-  $('#scClose').onclick=function(){closeScene()};$('#scSnd').onclick=scSound;
+  $('#scClose').onclick=function(){closeScene();go(0)};$('#scSnd').onclick=scSound;
 }
 
 /* ================= Rev05: Yılbaşı sahnesi ================= */
@@ -1940,7 +1932,7 @@ function jzGesture(e){if(e&&e.target&&e.target.closest&&e.target.closest('#btnJa
 function jzToggle(ev){if(ev)ev.stopPropagation();S.jazz=!S.jazz;save();jzGest=true;jzSync();toast(S.jazz?'Caz açık · '+jzSt().ad:'Caz kapalı')}
 
 /* ================= gezinme ================= */
-var TABS=['Çerçeve','Saatler','Hava','Mutfak','İzle','Yılbaşı','Ortam'];
+var TABS=['Çerçeve','Saatler','Hava','Mutfak','İzle','Yılbaşı','Şömine'];
 var ORDER=[0,1,2,5,6,3,4];function posOf(p){return ORDER.indexOf(p)}
 function goStep(d){var q=posOf(page)+d;if(q>=0&&q<ORDER.length)go(ORDER[q])}
 var page=0,W=0,pagesEl=$('#pages'),app=$('#app');
@@ -1966,7 +1958,7 @@ function go(i,instant){
   $$('.page').forEach(function(pg){pg.classList.remove('act')});
   var cur=$('#pg'+page);void cur.offsetWidth;cur.classList.add('act');
   if(page!==6)closeScene();
-  if(page===6)buildScenes();
+  if(page===6){buildScenes();if(!scOpen)openScene('somine')}
   if(page===5)xmText();
   animSync();updateFx();jzSync();
 }
@@ -2000,6 +1992,9 @@ function openSettings(){
    '<div class="sec"><span class="lbl">Görünüm</span></div>'+
    '<div class="r"><label>Fotoğraf süresi</label>'+selHTML('sInt',[[6,'6 saniye'],[10,'10 saniye'],[12,'12 saniye'],[20,'20 saniye'],[30,'30 saniye'],[60,'1 dakika']],S.interval)+'</div>'+
    '<div class="r"><label>Hareket</label>'+selHTML('sAnim',[['rastgele','Rastgele'],['yakinlasma','Yakınlaşma'],['kayma','Kayma'],['yumusak','Yumuşak']],S.anim)+'</div>'+
+   '<div class="r"><label>Atmosfer efekti</label>'+selHTML('sFx',[['oto','Otomatik (mevsime göre)'],['hava','Hava durumuna göre'],['kar','Kar'],['yildiz','Yıldızlar'],['ates','Ateşböcekleri'],['yagmur','Yağmur'],['kapali','Kapalı']],S.fx)+'</div>'+
+   '<div class="r"><label>Gece modu başlangıç</label>'+selHTML('sNs',hours,S.nightStart)+'</div>'+
+   '<div class="r"><label>Gece modu bitiş</label>'+selHTML('sNe',hours,S.nightEnd)+'</div>'+
    '<div class="sec"><span class="lbl">Sayfa döngüsü</span></div>'+
    '<div class="r"><label>Sayfa değiştirme</label>'+selHTML('sRot',[['60','1 saatte bir (rastgele)'],['30','30 dakikada bir'],['120','2 saatte bir'],['0','Kapalı']],String(S.rot))+'</div>'+
    '<div class="note">Çerçeve, Saatler, Hava, Yılbaşı ve Ortam arasında rastgele geçer. Mutfak ve İzle sayfalarında durur.</div>'+
@@ -2027,7 +2022,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev11. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev12. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
