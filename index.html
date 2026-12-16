@@ -1665,6 +1665,20 @@ function animSync(){
 window.addEventListener('resize',function(){setTimeout(function(){if(xmLoop&&xmLoop.on)xmLoop.size()},300)});
 setInterval(function(){if(page===5)xmText()},1000);
 
+
+/* ================= Rev13: kendiliğinden güncelleme ================= */
+var REV=13;
+function updCheck(){
+  if(!window.fetch)return;
+  fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var m=t.match(/var REV=(\d+);/);if(!m||+m[1]<=REV)return;
+    var busy=modalOpen()||timers.length||(page===3&&rsel>=0);
+    if(busy){setTimeout(updCheck,60000);return}
+    location.replace(location.pathname+'?v='+m[1]);
+  }).catch(function(){});
+}
+setInterval(updCheck,10*60000);setTimeout(updCheck,20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
 /* ================= gece, selam, saat ================= */
 function isNight(){var h=new Date().getHours(),a=+S.nightStart,b=+S.nightEnd;return a>b?(h>=a||h<b):(h>=a&&h<b)}
 function greeting(h){if(h>=5&&h<11)return 'Günaydın';if(h>=11&&h<17)return 'İyi günler';if(h>=17&&h<22)return 'İyi akşamlar';return 'İyi geceler'}
@@ -2022,7 +2036,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev12. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev13. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
