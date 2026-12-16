@@ -436,6 +436,14 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
       <div id="wMain"></div>
     </div></section>
 
+    <section class="page dark xmpage" id="pg5"><canvas id="xmC"></canvas>
+      <div class="xtxt"><div class="xk" id="xk">Yeni yıla</div><div class="xc" id="xc"></div><div class="xr"></div><div class="xs" id="xs"></div></div>
+    </section>
+    <section class="page dark" id="pg6"><div class="scroll">
+      <div class="sec"><span class="lbl">Ortamlar</span></div>
+      <div class="scgrid" id="scGrid"></div>
+      <div class="note">Görüntüler Pexels’ten ücretsiz lisanslı gerçek çekimlerdir, reklamsız oynar, internet gerekir. Bir ortama dokunun, tam ekran açılır. Ekrana dokununca düğmeler çıkar, sağa sola kaydırınca ortam değişir.</div>
+    </div></section>
     <section class="page dark" id="pg3"><div class="scroll"><div class="cols">
       <div class="col" id="tCol">
         <div class="sec"><span class="lbl">Sayaçlar</span></div>
@@ -460,14 +468,6 @@ input:focus,select:focus{border-bottom-color:var(--acc)}
         <div class="tvnote">Dokunun, TV uygulaması açılsın</div>
       </div>
     </section>
-    <section class="page dark xmpage" id="pg5"><canvas id="xmC"></canvas>
-      <div class="xtxt"><div class="xk" id="xk">Yeni yıla</div><div class="xc" id="xc"></div><div class="xr"></div><div class="xs" id="xs"></div></div>
-    </section>
-    <section class="page dark" id="pg6"><div class="scroll">
-      <div class="sec"><span class="lbl">Ortamlar</span></div>
-      <div class="scgrid" id="scGrid"></div>
-      <div class="note">Görüntüler Pexels’ten ücretsiz lisanslı gerçek çekimlerdir, reklamsız oynar, internet gerekir. Bir ortama dokunun, tam ekran açılır. Ekrana dokununca düğmeler çıkar, sağa sola kaydırınca ortam değişir.</div>
-    </div></section>
   </div>
   <div id="scn"><div id="scV"><video muted playsinline webkit-playsinline preload="auto"></video><video muted playsinline webkit-playsinline preload="auto"></video></div><div id="scS"></div><div id="scHint"></div><div id="scBar"><button id="scPrev">‹</button><div id="scName"></div><button id="scNext">›</button><button id="scSnd">Sesi kapat</button><button id="scClose">Kapat</button></div></div>
 
@@ -645,7 +645,7 @@ var CITIES=[
 var cityById={};CITIES.forEach(function(c){cityById[c.id]=c});
 
 var CFG={};
-var DEF={rot:19,scene:'somine',scSnd:true,jazz:true,jazzSt:0,cities:['istanbul','tokyo','newyork'],interval:12,anim:'rastgele',nightStart:22,nightEnd:7,radios:[],tts:true,shuffle:true,frame:'karisik',fx:'oto',sched:null};
+var DEF={rot:60,scene:'somine',scSnd:true,jazz:true,jazzSt:0,cities:['istanbul','tokyo','newyork'],interval:12,anim:'rastgele',nightStart:22,nightEnd:7,radios:[],tts:true,shuffle:true,frame:'karisik',fx:'oto',sched:null};
 function defSched(){var o=CFG.program||{},d=[];for(var i=0;i<7;i++)d.push({a:1,on:o.ac||'07:00',off:o.kapat||'23:00'});return {en:!!o.aktif,d:d}}
 var S={};
 function loadSettings(){
@@ -659,7 +659,7 @@ function loadSettings(){
   S={};for(var k2 in base)S[k2]=(saved[k2]!==undefined)?saved[k2]:base[k2];
   S.cities=S.cities.map(function(id,i){return cityById[id]?id:DEF.cities[i]});
   if(!S.sched||!S.sched.d||S.sched.d.length!==7)S.sched=defSched();
-  S.frame='tam';
+  S.frame='tam';if(!S.rotV){S.rot=60;S.rotV=1}
 }
 function save(){try{localStorage.setItem('cerceve.v1',JSON.stringify(S))}catch(e){}}
 
@@ -1374,15 +1374,15 @@ function finishShow(p,img,q,im2){showSlide(p,img,q,im2);slideTimer=setTimeout(ne
 var rotTimer=null;
 function rotReset(){
   clearTimeout(rotTimer);rotTimer=null;
-  var m=+S.rot;if(!(m>0)||page===4)return;
+  var m=+S.rot;if(!(m>0)||page===3||page===4)return;
   rotTimer=setTimeout(rotNext,m*60000);
 }
 function rotNext(){
-  if(page===4)return;
+  if(page===3||page===4)return;
   if(modalOpen()||timers.length||$('#alarm').style.display==='block'){rotReset();return}
-  var n=page+1;if(n===4)n=5;if(n>=TABS.length)n=0;
+  var c=[0,1,2,5,6].filter(function(p){return p!==page}),n=c[Math.floor(Math.random()*c.length)];
   go(n);
-  if(n===6)openScene(S.scene||'somine',true);
+  if(n===6)openScene(SC[Math.floor(Math.random()*SC.length)].k);
 }
 
 
@@ -1939,10 +1939,12 @@ function jzToggle(ev){if(ev)ev.stopPropagation();S.jazz=!S.jazz;save();jzGest=tr
 
 /* ================= gezinme ================= */
 var TABS=['Çerçeve','Saatler','Hava','Mutfak','İzle','Yılbaşı','Ortam'];
+var ORDER=[0,1,2,5,6,3,4];function posOf(p){return ORDER.indexOf(p)}
+function goStep(d){var q=posOf(page)+d;if(q>=0&&q<ORDER.length)go(ORDER[q])}
 var page=0,W=0,pagesEl=$('#pages'),app=$('#app');
 function buildTabs(){
   var t=$('#tabs');t.innerHTML='';
-  TABS.forEach(function(x,i){var d=el('div','','<i>0'+(i+1)+'</i>'+x);d.onclick=function(){go(i)};t.appendChild(d)});
+  ORDER.forEach(function(p,i){var d=el('div','','<i>0'+(i+1)+'</i>'+TABS[p]);d.onclick=function(){go(p)};t.appendChild(d)});
 }
 function layout(){
   W=window.innerWidth;
@@ -1953,9 +1955,9 @@ function layout(){
 function go(i,instant){
   page=Math.max(0,Math.min(TABS.length-1,i));
   if(instant)pagesEl.style.transition='none';
-  var tr='translate3d('+(-page*W)+'px,0,0)';pagesEl.style.webkitTransform=tr;pagesEl.style.transform=tr;
+  var tr='translate3d('+(-posOf(page)*W)+'px,0,0)';pagesEl.style.webkitTransform=tr;pagesEl.style.transform=tr;
   if(instant){void pagesEl.offsetWidth;pagesEl.style.transition=''}
-  $$('#tabs div').forEach(function(d,k){d.className=(k===page)?'on':''});
+  $$('#tabs div').forEach(function(d,k){d.className=(k===posOf(page))?'on':''});
   $('#ttl').textContent=page===0?'':TABS[page];
   bump();
   if(page===2)renderWeatherPage();
@@ -1977,13 +1979,13 @@ var tx=0,ty=0,tracking=false;
 function swStart(x,y,target){if(target.closest&&target.closest('.modal,input,select,#top'))return;tx=x;ty=y;tracking=true;bump()}
 function swEnd(x,y){
   if(!tracking)return;tracking=false;var dx=x-tx,dy=y-ty;
-  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)go(page+(dx<0?1:-1));
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)goStep(dx<0?1:-1);
 }
 app.addEventListener('touchstart',function(e){if(e.touches.length===1)swStart(e.touches[0].clientX,e.touches[0].clientY,e.target);else tracking=false},{passive:true});
 app.addEventListener('touchend',function(e){var t=e.changedTouches[0];swEnd(t.clientX,t.clientY)},{passive:true});
 app.addEventListener('mousedown',function(e){swStart(e.clientX,e.clientY,e.target)});
 app.addEventListener('mouseup',function(e){swEnd(e.clientX,e.clientY)});
-document.addEventListener('keydown',function(e){if(e.keyCode===39)go(page+1);if(e.keyCode===37)go(page-1)});
+document.addEventListener('keydown',function(e){if(e.keyCode===39)goStep(1);if(e.keyCode===37)goStep(-1)});
 
 /* ================= uyku ve ayarlar ================= */
 function openSleep(){$('#sleep').style.display='block';updateFx();jzSync();animSync()}
@@ -1997,8 +1999,8 @@ function openSettings(){
    '<div class="r"><label>Fotoğraf süresi</label>'+selHTML('sInt',[[6,'6 saniye'],[10,'10 saniye'],[12,'12 saniye'],[20,'20 saniye'],[30,'30 saniye'],[60,'1 dakika']],S.interval)+'</div>'+
    '<div class="r"><label>Hareket</label>'+selHTML('sAnim',[['rastgele','Rastgele'],['yakinlasma','Yakınlaşma'],['kayma','Kayma'],['yumusak','Yumuşak']],S.anim)+'</div>'+
    '<div class="sec"><span class="lbl">Sayfa döngüsü</span></div>'+
-   '<div class="r"><label>Sayfa değiştirme</label>'+selHTML('sRot',[['19','19 dakikada bir'],['10','10 dakikada bir'],['30','30 dakikada bir'],['0','Kapalı']],String(S.rot))+'</div>'+
-   '<div class="note">İzle sayfasında durur. Mutfakta sayaç çalışırken de sayfa değişmez.</div>'+
+   '<div class="r"><label>Sayfa değiştirme</label>'+selHTML('sRot',[['60','1 saatte bir (rastgele)'],['30','30 dakikada bir'],['120','2 saatte bir'],['0','Kapalı']],String(S.rot))+'</div>'+
+   '<div class="note">Çerçeve, Saatler, Hava, Yılbaşı ve Ortam arasında rastgele geçer. Mutfak ve İzle sayfalarında durur.</div>'+
    '<div class="sec"><span class="lbl">Arka fon cazı</span></div>'+
    '<div class="r"><label>Çerçevede caz</label>'+selHTML('sJz',[['1','Açık'],['0','Kapalı']],S.jazz?'1':'0')+'</div>'+
    '<div class="r"><label>Radyo</label>'+selHTML('sJzSt',JAZZ.map(function(j,i){return [i,j.ad]}),+S.jazzSt||0)+'</div>'+
@@ -2023,7 +2025,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev07. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev08. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
