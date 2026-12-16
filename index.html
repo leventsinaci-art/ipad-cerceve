@@ -1478,7 +1478,7 @@ var scOpen=false,scIdx=0,scBarT=null,scBuilt=false,scClip=0,scTimer=null,scFront
 function pxUrls(id){
   var l=[],c=null;try{c=localStorage.getItem('cerceve.px.'+id)}catch(e){}
   if(c)l.push(c);
-  [[1920,1080],[1280,720]].forEach(function(r){[25,30,24,60,50].forEach(function(f){l.push('https://videos.pexels.com/video-files/'+id+'/'+id+'-hd_'+r[0]+'_'+r[1]+'_'+f+'fps.mp4')})});
+  [['hd',1920,1080],['hd',2048,1080],['hd',1920,1012],['hd',1280,720],['hd',1366,720],['uhd',2560,1440],['uhd',2732,1440],['uhd',3840,2160]].forEach(function(r){[30,25,24,60,50].forEach(function(f){l.push('https://videos.pexels.com/video-files/'+id+'/'+id+'-'+r[0]+'_'+r[1]+'_'+r[2]+'_'+f+'fps.mp4')})});
   l.push('https://www.pexels.com/download/video/'+id+'/');
   return l;
 }
@@ -1523,7 +1523,7 @@ function buildScenes(){
   if(scBuilt)return;scBuilt=true;var g=$('#scGrid');g.innerHTML='';
   SC.forEach(function(s){
     var id=s.v[0],c=el('div','sccard','<div class="sct"><img alt=""><i class="pl"></i></div><div class="scn"><b>'+esc(s.ad)+'</b><span>'+s.v.length+' klip · doğal ses</span></div>');
-    var im=$('img',c),alts=['https://images.pexels.com/videos/'+id+'/pictures/preview-0.jpg','https://images.pexels.com/videos/'+id+'/free-video-'+id+'.jpg?auto=compress&w=600'],ai=0;
+    var im=$('img',c),alts=['https://images.pexels.com/videos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=600','https://images.pexels.com/videos/'+id+'/pictures/preview-0.jpg','https://images.pexels.com/videos/'+id+'/free-video-'+id+'.jpg?auto=compress&w=600'],ai=0;
     im.onerror=function(){ai++;if(ai<alts.length)im.src=alts[ai];else im.style.display='none'};im.src=alts[0];
     c.onclick=function(){openScene(s.k)};g.appendChild(c);
   });
@@ -2025,7 +2025,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev08. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev09. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
