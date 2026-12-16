@@ -645,8 +645,8 @@ var CITIES=[
 var cityById={};CITIES.forEach(function(c){cityById[c.id]=c});
 
 var CFG={};
-var DEF={rot:60,scene:'somine',scSnd:true,jazz:true,jazzSt:0,cities:['istanbul','tokyo','newyork'],interval:12,anim:'rastgele',nightStart:22,nightEnd:7,radios:[],tts:true,shuffle:true,frame:'karisik',fx:'oto',sched:null};
-function defSched(){var o=CFG.program||{},d=[];for(var i=0;i<7;i++)d.push({a:1,on:o.ac||'07:00',off:o.kapat||'23:00'});return {en:!!o.aktif,d:d}}
+var DEF={rot:30,scene:'somine',scSnd:true,jazz:true,jazzSt:0,cities:['istanbul','tokyo','newyork'],interval:12,anim:'rastgele',nightStart:19,nightEnd:0,radios:[],tts:true,shuffle:true,frame:'karisik',fx:'oto',sched:null};
+function defSched(){var o=CFG.program||{},d=[];for(var i=0;i<7;i++)d.push({a:1,on:o.ac||'19:00',off:o.kapat||'00:00'});return {en:!!o.aktif,d:d}}
 var S={};
 function loadSettings(){
   var saved={};try{saved=JSON.parse(localStorage.getItem('cerceve.v1')||'{}')}catch(e){}
@@ -1465,9 +1465,9 @@ Loop.prototype.stop=function(){this.on=false};
 
 
 /* ================= Rev07: Ortam — Pexels ücretsiz lisanslı gerçek çekimler ================= */
-var SC=[{k:'somine',ad:'Şömine',snd:'fire',v:[6616294,11751758,26583810]}];
+var SC=[{k:'somine',ad:'Şömine',snd:'fire',v:[6616294,5055611,11751758,5104855,26583810,6616300]}];
 var scOpen=false,scIdx=0,scBarT=null,scBuilt=false,scClip=0,scTimer=null,scFront=0,scGen=0;
-var PXU={6616294:'6616294-hd_1920_1080_25fps.mp4',11751758:'11751758-uhd_2560_1440_25fps.mp4',26583810:'11964988_2560_1440_24fps.mp4',3116760:'3116760-hd_1920_1080_25fps.mp4',3009253:'3009253-uhd_2560_1440_30fps.mp4',5535406:'5535406-hd_1920_1080_30fps.mp4',857042:'857042-hd_1920_1080_30fps.mp4',11760783:'11760783-uhd_2732_1440_30fps.mp4',2865145:'2865145-hd_1920_1080_30fps.mp4',5094475:'5094475-hd_1920_1080_24fps.mp4',10409075:'10409075-hd_1920_1080_24fps.mp4'};
+var PXU={5055611:'5055611-hd_1920_1080_25fps.mp4',5104855:'5104855-hd_1920_1080_25fps.mp4',6616300:'6616300-hd_1920_1080_25fps.mp4',6616294:'6616294-hd_1920_1080_25fps.mp4',11751758:'11751758-uhd_2560_1440_25fps.mp4',26583810:'11964988_2560_1440_24fps.mp4',3116760:'3116760-hd_1920_1080_25fps.mp4',3009253:'3009253-uhd_2560_1440_30fps.mp4',5535406:'5535406-hd_1920_1080_30fps.mp4',857042:'857042-hd_1920_1080_30fps.mp4',11760783:'11760783-uhd_2732_1440_30fps.mp4',2865145:'2865145-hd_1920_1080_30fps.mp4',5094475:'5094475-hd_1920_1080_24fps.mp4',10409075:'10409075-hd_1920_1080_24fps.mp4'};
 function pxUrls(id){
   if(PXU[id])return ['https://videos.pexels.com/video-files/'+id+'/'+PXU[id]];
   var l=[],c=null;try{c=localStorage.getItem('cerceve.px.'+id)}catch(e){}
@@ -1667,7 +1667,7 @@ setInterval(function(){if(page===5)xmText()},1000);
 
 
 /* ================= Rev13: kendiliğinden güncelleme ================= */
-var REV=13;
+var REV=14;
 function updCheck(){
   if(!window.fetch)return;
   fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -2036,7 +2036,7 @@ function openSettings(){
   $('#sReload').onclick=function(){location.reload()};
   $('#sReset').onclick=function(){try{localStorage.removeItem('cerceve.v1')}catch(e){}location.reload()};
   $('#sClose').onclick=function(){$('#settings').style.display='none'};
-  $('#sInfo').innerHTML+='<br>Sürüm Rev13. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
+  $('#sInfo').innerHTML+='<br>Sürüm Rev14. Kaynak: GitHub (internet). Bilgisayar gerekmez. Fotoğraf sayısı: '+photos.length;
   $('#settings').style.display='block';
 }
 
